@@ -1,0 +1,49 @@
+﻿@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+@if (AuthState is not null)
+{
+    <div class="alert alert-danger mt-3">
+        <p>You [@AuthState.User.Identity?.Name] do not have access to the requested page</p>
+        <div>
+            Your roles:
+            <ul>
+                @foreach (var claim in AuthState.User.Claims.Where(c => c.Type == ClaimTypes.Role))
+                {
+                    <li>@claim.Value</li>
+                }
+            </ul>
+        </div>
+    </div>
+}
+
+@code {
+    private AuthenticationState? AuthState { set; get; }
+    [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { set; get; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (AuthenticationState is null)
+        {
+            //
+            //NavigationManager.NavigateTo("/Error", true);
+            var returnUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+            NavigationManager.NavigateTo(string.IsNullOrEmpty(returnUrl)
+                                             ? "signin"
+                                             : $"signin?returnUrl={Uri.EscapeDataString(returnUrl)}");
+            throw new InvalidOperationException("AuthenticationState is null");
+        }
+
+        AuthState = await AuthenticationState;
+        if (!IsAuthenticated(AuthState))
+        {
+            var returnUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+            NavigationManager.NavigateTo(string.IsNullOrEmpty(returnUrl)
+                                             ? "signin"
+                                             : $"signin?returnUrl={Uri.EscapeDataString(returnUrl)}");
+        }
+    }
+
+    private static bool IsAuthenticated(AuthenticationState authState) =>
+        authState?.User?.Identity is not null && authState.User.Identity.IsAuthenticated;
+}
+}

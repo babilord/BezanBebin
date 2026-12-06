@@ -1,0 +1,105 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>BezanBebinUi</title>
+    <base href="/" />
+    <link href="css/app.css" rel="stylesheet" />-->
+
+    <!-- If you add any scoped CSS files, uncomment the following to load them
+    <link href="BezanBebinUi.styles.css" rel="stylesheet" /> -->
+<!--</head>
+
+<body>
+    <div id="app">Loading...</div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+
+</html>-->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>BezanBebinUi</title>
+    <base href="/" />
+
+    <link href="lib/toastr/build/toastr.min.css" rel="stylesheet" />
+    <link href="lib/open-iconic/font/css/open-iconic-bootstrap.min.css"
+          rel="stylesheet" />
+    <link href="lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    <link href="css/app.css" rel="stylesheet" />
+    <link href="BezanBebinUi.styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="app">
+        <div style="
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          margin-top: -50px;
+          margin-left: -100px;
+        ">
+            <img src="images/ajax-loader.gif" />
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="lib/jquery/dist/jquery.min.js"></script>
+    <script src="lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/toastr/build/toastr.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <!--<script>
+        window.showBlazorToast = (typeClass) => {
+            const toastEl = document.getElementById("blazor-toast");
+            const toastBody = document.getElementById("toast-body-text");
+
+            toastEl.classList.remove("show", "hide", "bg-success", "bg-danger", "bg-warning", "bg-info", "bg-secondary", "text-dark");
+            toastBody.classList.remove("text-dark");
+
+            toastEl.classList.add(typeClass);
+            if (typeClass.includes("text-dark")) {
+                toastBody.classList.add("text-dark");
+            }
+
+            void toastEl.offsetWidth;
+            toastEl.classList.add("show");
+
+            setTimeout(() => {
+                toastEl.classList.remove("show");
+                toastEl.classList.add("hide");
+            }, 3000);
+        };
+    </script>-->
+    <script>
+        window.showBootstrap4Toast = () => {
+            const toastEl = $('#blazor-toast');
+            toastEl.toast({ delay: 3000 });
+            toastEl.toast('show');
+        };
+
+        window.hideBootstrap4Toast = () => {
+            $('#blazor-toast').toast('hide');
+        };
+    </script>
+    <script src="lib/sortable/Sortable.min.js"></script>
+    <script src="js/dragdrop.js"></script>
+</body>
+</html>

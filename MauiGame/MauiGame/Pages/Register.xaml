@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiGame.Pages.Register"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="#fedfb7">
+    <AbsoluteLayout>
+        <ScrollView AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">
+            <VerticalStackLayout
+                Margin="5,0,5,10"
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                AbsoluteLayout.LayoutFlags="All"
+                Spacing="0">
+                <Frame
+                    Grid.Row="1"
+                    Margin="25,25"
+                    Padding="25"
+                    BackgroundColor="#6BFFFFFF"
+                    BorderColor="LightGray"
+                    CornerRadius="25">
+                    <VerticalStackLayout Margin="0,0" Spacing="15">
+                        <Frame
+                            Margin="0"
+                            Padding="0"
+                            BackgroundColor="#E1E2E5E9"
+                            BorderColor="Transparent"
+                            CornerRadius="30">
+                            <Entry
+                                x:Name="txtPhoneNumber"
+                                BackgroundColor="Transparent"
+                                FontSize="18"
+                                HeightRequest="50"
+                                HorizontalOptions="FillAndExpand"
+                                HorizontalTextAlignment="Center"
+                                Placeholder="شماره همراه"
+                                PlaceholderColor="#333333"
+                                TextColor="#333333" />
+
+                        </Frame>
+                        <Frame
+                            Margin="0"
+                            Padding="0"
+                            BackgroundColor="#E1E2E5E9"
+                            BorderColor="Transparent"
+                            CornerRadius="30">
+                            <Entry
+                                x:Name="txtPassword"
+                                BackgroundColor="Transparent"
+                                FontSize="18"
+                                HeightRequest="50"
+                                HorizontalOptions="FillAndExpand"
+                                HorizontalTextAlignment="Center"
+                                IsPassword="True"
+                                Placeholder="رمز عبور"
+                                PlaceholderColor="#333333"
+                                TextColor="#333333" />
+                        </Frame>
+                        <Frame
+                            Margin="0"
+                            Padding="0"
+                            BackgroundColor="#E1E2E5E9"
+                            BorderColor="Transparent"
+                            CornerRadius="30">
+                            <Entry
+                                x:Name="txtPasswordConferm"
+                                BackgroundColor="Transparent"
+                                FontSize="18"
+                                HeightRequest="50"
+                                HorizontalOptions="FillAndExpand"
+                                HorizontalTextAlignment="Center"
+                                IsPassword="True"
+                                Placeholder="تکرار رمز عبور"
+                                PlaceholderColor="#333333"
+                                TextColor="#333333" />
+                        </Frame>
+                        <Frame
+                            x:Name="boxOpt"
+                            Margin="0"
+                            Padding="0"
+                            BackgroundColor="#E1E2E5E9"
+                            BorderColor="Transparent"
+                            CornerRadius="30"
+                            IsVisible="False">
+                            <Entry
+                                x:Name="txtOtp"
+                                BackgroundColor="Transparent"
+                                FontSize="18"
+                                HeightRequest="50"
+                                HorizontalOptions="FillAndExpand"
+                                HorizontalTextAlignment="Center"
+                                Placeholder="کد تایید"
+                                PlaceholderColor="#333333"
+                                TextColor="#333333" />
+                        </Frame>
+
+
+                        <Grid Margin="10,10" ColumnDefinitions="*">
+                            <Button
+                                x:Name="btnRegister"
+                                Margin="70,0"
+                                Padding="5"
+                                BackgroundColor="#6200EE"
+                                Clicked="OnRegisterClicked"
+                                CornerRadius="25"
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                HeightRequest="50"
+                                Text="ثبت نام"
+                                TextColor="White" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+    </AbsoluteLayout>
+</ContentPage>

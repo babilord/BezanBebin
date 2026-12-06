@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MauiGame.Models.ViewModels.Global;
+
+public class RequestListViewModel
+{
+    public int Page { get; set; } = 1;
+    public int PerPage { get; set; } = 20;
+    public string Search { get; set; } = "";
+}
+

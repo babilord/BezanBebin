@@ -1,0 +1,24 @@
+﻿@page "/"
+@using System.Text.Json
+@using BezanBebinUi.Layout
+@inject Blazored.LocalStorage.ILocalStorageService localStorage
+@inject BezanBebinUi.Services.IClientAuthenticationService client
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+@code {
+    private string token;
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+
+    }
+} 

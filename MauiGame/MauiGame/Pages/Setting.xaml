@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiGame.Setting"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="">
+
+    <Grid
+        Padding="20"
+        BackgroundColor="{AppThemeBinding Light=#FFF,
+                                          Dark=#111}"
+        RowDefinitions="Auto, Auto, *">
+
+        <!--  عنوان  -->
+        <Label
+            x:Name="test"
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            FontAttributes="Bold"
+            FontSize="24"
+            HorizontalTextAlignment="Center"
+            Text="تنظیمات صدا" />
+
+        <!--  کارت دکمه‌ها  -->
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="16">
+
+            <!--  موسیقی پس‌زمینه  -->
+            <Frame
+                Padding="16"
+                BackgroundColor="{AppThemeBinding Light=#ffffff,
+                                                  Dark=#1E1E1E}"
+                CornerRadius="16"
+                HasShadow="True">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <ImageButton
+                        x:Name="btnMusic"
+                        BackgroundColor="Transparent"
+                        Clicked="bgMusicIcon"
+                        HeightRequest="88"
+                        SemanticProperties.Description="تغییر وضعیت موسیقی پس‌زمینه"
+                        Source="background_on_music.png"
+                        WidthRequest="88" />
+                    <Label
+                        FontSize="16"
+                        HorizontalTextAlignment="Center"
+                        Text="موسیقی پس‌زمینه" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  افکت‌های صوتی  -->
+            <Frame
+                Grid.Column="1"
+                Padding="16"
+                BackgroundColor="{AppThemeBinding Light=#ffffff,
+                                                  Dark=#1E1E1E}"
+                CornerRadius="16"
+                HasShadow="True">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <ImageButton
+                        x:Name="btnSfx"
+                        BackgroundColor="Transparent"
+                        Clicked="iconMusicIcon"
+                        HeightRequest="88"
+                        SemanticProperties.Description="تغییر وضعیت افکت‌های صوتی"
+                        Source="icon_on_music.png"
+                        WidthRequest="88" />
+                    <Label
+                        FontSize="16"
+                        HorizontalTextAlignment="Center"
+                        Text="افکت‌های صوتی" />
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+        <!--  راهنما/زیرنویس  -->
+        <Label
+            Grid.Row="2"
+            Margin="0,16,0,0"
+            FontSize="13"
+            HorizontalTextAlignment="Center"
+            Opacity="0.7"
+            Text="با لمس هر آیکون، وضعیت روشن/خاموش عوض می‌شود."
+            VerticalOptions="End" />
+    </Grid>
+</ContentPage>

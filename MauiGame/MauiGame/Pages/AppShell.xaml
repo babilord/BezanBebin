@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--<Shell
+    x:Class="MauiGame.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiGame"
+    Title="MauiGame">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>-->
+
+<Shell
+    x:Class="MauiGame.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiGame"
+    Title="MauiGame">
+
+    <ShellContent
+        x:Name="SinglePage"
+        Title=""
+        ContentTemplate="{DataTemplate local:LoginPage}"
+        IsVisible="True"
+        Route="home" />
+
+    <TabBar x:Name="MultiPage" IsVisible="False">
+        <Tab Title="بازی" Icon="game.png">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}"  />
+        </Tab>
+        <ShellContent
+            Title="آنلاین"
+            ContentTemplate="{DataTemplate local:Online}"
+            Icon="online.png"
+            Route="Online" />
+        <ShellContent
+            Title="تنظیمات"
+            ContentTemplate="{DataTemplate local:Setting}"
+            Icon="setting.png"
+            Route="Setting" />
+        <ShellContent
+            Title="پروفایل"
+            ContentTemplate="{DataTemplate local:Users}"
+            Icon="user.png"
+            Route="Users" />
+    </TabBar>
+</Shell>

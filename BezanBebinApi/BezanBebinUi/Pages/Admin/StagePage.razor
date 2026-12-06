@@ -1,0 +1,453 @@
+﻿@page "/admin/stage"
+@using BezanBebinApi.ViewModel.Models.ViewModels.CountryViewModel
+<h3>Stages</h3>
+
+<div class="d-flex justify-content-between my-2">
+    @* <input class="form-control w-25" @bind="searchText" placeholder="Search..." @oninput="SearchStages" /> *@
+    <button class="btn btn-primary" @onclick="OpenCreateModal">Add Stage</button>
+</div>
+
+@if (stagies == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Order</th>
+                <th>Category</th>
+                <th>Country</th>
+                <th>Description</th>
+                <th>image</th>
+                <th>Answer</th>
+                <th>Difficulty</th>
+                <th>Show Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="sortable">
+            @foreach (var cat in stagies)
+            {
+                @RenderStageRow(cat, 0)
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-center gap-2">
+        <button class="btn btn-outline-primary" @onclick="PreviousPage" disabled="@(!CanGoPrevious)">Previous</button>
+        <span>Page @currentPage</span>
+        <button class="btn btn-outline-primary" @onclick="NextPage" disabled="@(!CanGoNext)">Next</button>
+    </div>
+}
+
+@if (isModalVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" role="dialog">
+        <div class="modal-dialog modal-dialog-scrollable modal-xl" role="document">
+            <EditForm class="modal-content" Model="editingStage" OnValidSubmit="SaveStage">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <div class="modal-header">
+                    <h5 class="modal-title">@((editingStage?.Id == null) ? "Add Stage" : "Edit Stage")</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" @onclick="CloseModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Category</label>
+                                <InputSelect class="form-control mb-2" @bind-Value="editingStage.CategoryId">
+                                    <option value="">-- Select Category --</option>
+                                    @foreach (var cat in allCategories)
+                                    {
+                                        <option value="@cat.Id">@cat.Title</option>
+                                        @foreach (var cat_child in cat.CategoryChildList)
+                                        {
+                                            <option value="@cat_child.Id">  -> @cat_child.Title</option>
+                                        }
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Countrys</label>
+                                <InputSelect class="form-control mb-2" @bind-Value="editingStage.CountryId">
+                                    <option value="">-- Select Country --</option>
+                                    @foreach (var cun in allCountrys)
+                                    {
+                                        <option value="@cun.Id">@cun.Name (@cun.TaxFee)</option>
+                                        @foreach (var cun_child in cun.CountryStateList)
+                                        {
+                                            <option value="@cun_child.Id">  -> @cun_child.Name (@cun_child.TaxFee)</option>
+                                        }
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <InputText class="form-control mb-2" @bind-Value="editingStage.Name" />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <InputText class="form-control mb-2" @bind-Value="editingStage.Description" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Answer</label>
+                                <InputText class="form-control mb-2" @bind-Value="editingStage.Answer" />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Order</label>
+                                <InputNumber class="form-control mb-2" @bind-Value="editingStage.OrderBy" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Difficulty</label>
+                                <InputSelect class="form-control mb-2" @bind-Value="editingStage.Difficulty">
+                                    <option value="">-- Select Difficulty --</option>
+                                    @foreach (StageDegreeOfDifficultyEnum status in Enum.GetValues(typeof(StageDegreeOfDifficultyEnum)))
+                                    {
+                                        <option value="@status">@status</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Image</label>
+                                <InputFile class="form-control mb-2" @bind-Value="editingStage.ImageFile" OnChange="HandleImageUpload" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label>Show Status</label>
+                                <InputCheckbox class="form-check-input mb-4" @bind-Value="editingStage.Show" />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                @if (editingStage?.Id != null)
+                                {
+                                    <img class="rounded mx-auto d-block" src="data:@editingStage.ContentType;base64,@editingStage.ImageBase64" alt="Uploaded Image" style="max-width:150px; max-height:150px;" />
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancel</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@if (isDeleteConfirmVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Delete</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this stage?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" @onclick="DeleteConfirmed">Yes</button>
+                    <button class="btn btn-secondary" @onclick="() => isDeleteConfirmVisible = false">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div aria-live="polite" aria-atomic="true" style="position: fixed; bottom: 1rem; right: 1rem; z-index: 9999;">
+    <div id="blazor-toast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header @toastHeaderClass">
+            <strong class="mr-auto">@toastTitle</strong>
+            <small class="text-muted">Now</small>
+            <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close" @onclick="HideToast">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="toast-body">
+            @toastMessage
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<StageResultViewModel>? stagies;
+    private StageRequestViewModel editingStage = new() { };
+    private List<CategoryResultViewModel> allCategories = new();
+    private List<CountryResultViewModel> allCountrys = new();
+    private bool isModalVisible = false;
+    private bool isDeleteConfirmVisible = false;
+    private long? stageIdToDelete = null;
+    private string searchText = "";
+    private int currentPage = 1;
+    private const int perPage = 5;
+
+    private string toastMessage = "";
+    private string toastTitle = "";
+    private string toastHeaderClass = "bg-success text-white";
+
+    private bool CanGoPrevious => currentPage > 1;
+    private bool CanGoNext => stagies?.Count == perPage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStages();
+        allCategories = await CategoryService.GetCategories(1, 100, "");
+        allCountrys = await CountryService.GetCountrys(1, 100, "");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("initializeDragDrop", DotNetObjectReference.Create(this));
+        }
+    }
+
+    async Task LoadStages() => stagies = await StageService.GetStages(currentPage, perPage, searchText);
+    async Task SearchStages(ChangeEventArgs _) { currentPage = 1; await LoadStages(); }
+
+    async Task OpenCreateModal()
+    {
+        editingStage = new StageRequestViewModel() { };
+        isModalVisible = true;
+    }
+
+    async Task OpenEditModal(long id)
+    {
+        editingStage = await StageService.GetStageById(id) ?? new StageRequestViewModel() { };
+        isModalVisible = true;
+    }
+
+    void CloseModal()
+    {
+        isModalVisible = false;
+        editingStage = new StageRequestViewModel() { };
+        //imageFile = null;
+    }
+
+    async Task SaveStage()
+    {
+
+        string ImageBase64 = "";
+        if (editingStage.ImageFile != null)
+        {
+            ImageBase64 = await ConvertFileToBase64(editingStage.ImageFile);
+        }
+
+        var formData = new MultipartFormDataContent();
+
+        if (editingStage.Id > 0)
+        {
+            formData.Add(new StringContent(editingStage.Id.ToString()), "Id");
+            formData.Add(new StringContent(editingStage.Name ?? ""), "Name");
+            formData.Add(new StringContent(editingStage.Description ?? ""), "Description");
+            formData.Add(new StringContent(editingStage.Answer ?? ""), "Answer");
+            formData.Add(new StringContent(editingStage.OrderBy.ToString()), "OrderBy");
+            formData.Add(new StringContent(editingStage.Difficulty.ToString()), "Difficulty");
+            formData.Add(new StringContent(editingStage.Show.ToString()), "Show");
+            formData.Add(new StringContent(editingStage.CategoryId.ToString()), "CategoryId");
+            formData.Add(new StringContent(editingStage.CountryId.ToString()), "CountryId");
+
+            if (editingStage.ImageFile != null)
+            {
+                formData.Add(new StringContent(editingStage.ImageFile.ContentType), "ContentType");
+                formData.Add(new StringContent(ImageBase64), "ImageBase64");
+            }
+            else
+            {
+                formData.Add(new StringContent("0"), "ContentType");
+                formData.Add(new StringContent("0"), "ImageBase64");
+            }
+            formData.Add(new StringContent("True"), "ImageFileNotCheckApi");
+        }
+        else
+        {
+            formData.Add(new StringContent(editingStage.Name ?? ""), "Name");
+            formData.Add(new StringContent(editingStage.Description ?? ""), "Description");
+            formData.Add(new StringContent(editingStage.Answer ?? ""), "Answer");
+            formData.Add(new StringContent(editingStage.OrderBy.ToString()), "OrderBy");
+            formData.Add(new StringContent(editingStage.Difficulty.ToString()), "Difficulty");
+            formData.Add(new StringContent(editingStage.Show.ToString()), "Show");
+            formData.Add(new StringContent(editingStage.CategoryId.ToString()), "CategoryId");
+            formData.Add(new StringContent(editingStage.CountryId.ToString()), "CountryId");
+            formData.Add(new StringContent(editingStage.ImageFile.ContentType), "ContentType");
+            formData.Add(new StringContent(ImageBase64), "ImageBase64");
+            formData.Add(new StringContent("True"), "ImageFileNotCheckApi");
+        }
+
+        var status = await StageService.CreateOrUpdateStage(formData);
+        CloseModal();
+        await LoadStages();
+        if (status.IsSuccessStatusCode)
+        {
+            var result = await status.Content.ReadFromJsonAsync<ResultViewModel>();
+            if (result.Status == ResultStatusEnum.Success)
+            {
+                await ShowToast("Stage saved successfully", "success");
+                return;
+            }
+        }
+
+        await ShowToast("Stage saved Error", "error");
+    }
+
+    private async Task<string> ConvertFileToBase64(IBrowserFile file)
+    {
+        using var stream = file.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024); // حداکثر 10 مگابایت
+        using var ms = new MemoryStream();
+        await stream.CopyToAsync(ms);
+        var bytes = ms.ToArray();
+        return Convert.ToBase64String(bytes);
+    }
+
+    private string GetImageMimeType(string base64String)
+    {
+        byte[] bytes = Convert.FromBase64String(base64String);
+
+        if (bytes.Take(3).SequenceEqual(new byte[] { 0xFF, 0xD8, 0xFF }))
+            return "image/jpeg";
+        if (bytes.Take(8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }))
+            return "image/png";
+        if (bytes.Take(4).SequenceEqual(new byte[] { 71, 73, 70, 56 })) // "GIF8"
+            return "image/gif";
+        if (bytes.Take(2).SequenceEqual(new byte[] { 0x42, 0x4D })) // "BM"
+            return "image/bmp";
+        if (bytes.Length > 15 &&
+            bytes[0] == 0x52 && bytes[1] == 0x49 && bytes[2] == 0x46 && bytes[3] == 0x46 && // "RIFF"
+            bytes[8] == 0x57 && bytes[9] == 0x45 && bytes[10] == 0x42 && bytes[11] == 0x50) // "WEBP"
+            return "image/webp";
+
+        // SVG or XML based detection (very basic)
+        string asText = System.Text.Encoding.UTF8.GetString(bytes);
+        if (asText.TrimStart().StartsWith("<svg", StringComparison.OrdinalIgnoreCase))
+            return "image/svg+xml";
+
+        return "application/octet-stream"; // Unknown
+    }
+
+    void ConfirmDeleteStage(long id)
+    {
+        stageIdToDelete = id;
+        isDeleteConfirmVisible = true;
+    }
+
+    async Task DeleteConfirmed()
+    {
+        if (stageIdToDelete.HasValue)
+        {
+            await StageService.DeleteStage(stageIdToDelete.Value);
+            stageIdToDelete = null;
+            isDeleteConfirmVisible = false;
+            await LoadStages();
+            await ShowToast("Stage deleted successfully", "success");
+        }
+    }
+
+    async Task HandleImageUpload(InputFileChangeEventArgs e)
+    {
+        editingStage.ImageFile = e.File;
+    }
+
+    async Task NextPage() { currentPage++; await LoadStages(); }
+    async Task PreviousPage() { if (currentPage > 1) currentPage--; await LoadStages(); }
+
+    async Task ShowToast(string message, string type = "success")
+    {
+        toastMessage = message;
+        toastTitle = type switch
+        {
+            "success" => "Success",
+            "error" => "Error",
+            "warning" => "Warning",
+            "info" => "Info",
+            _ => "Message"
+        };
+
+        toastHeaderClass = type switch
+        {
+            "success" => "bg-success text-white",
+            "error" => "bg-danger text-white",
+            "warning" => "bg-warning text-dark",
+            "info" => "bg-info text-dark",
+            _ => "bg-secondary text-white"
+        };
+
+        await JS.InvokeVoidAsync("showBootstrap4Toast");
+    }
+
+    async Task HideToast() => await JS.InvokeVoidAsync("hideBootstrap4Toast");
+
+    [JSInvokable]
+    public async Task UpdateOrder(List<string> orderedIds)
+    {
+        //await StageService.UpdateOrder(orderedIds.Select(long.Parse).ToList());
+        await LoadStages();
+    }
+
+
+    RenderFragment RenderStageRow(StageResultViewModel stage, int level) => __builder =>
+    {
+        <tr>
+            <td>@stage.Name</td>
+            <td>@stage.OrderBy</td>
+            <td>@stage.Category.Title</td>
+            <td>@stage.Country.Name</td>
+            <td>@stage.Description</td>
+            <td><img class="rounded mx-auto d-block" src="data:@stage.ContentType;base64,@stage.ImageBase64" alt="Uploaded Image" style="max-width:150px; max-height:150px;" /></td>
+            <td>@stage.Answer</td>
+            <td>@stage.Difficulty</td>
+            <td>@stage.Show</td>
+            <td>
+                <button class="btn btn-sm btn-warning" @onclick="() => OpenEditModal(stage.Id.Value)">Edit</button>
+                <button class="btn btn-sm btn-danger" @onclick="() => ConfirmDeleteStage(stage.Id.Value)">Delete</button>
+            </td>
+        </tr>
+        ;
+
+        // if (stage.StageChildList?.Any() == true)
+        // {
+        //     foreach (var child in stage.StageChildList)
+        //     {
+        //         __builder.AddContent(1, RenderStageRow(child, level + 1));
+        //     }
+        // }
+    };
+
+}

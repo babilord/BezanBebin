@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiGame.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Padding="0,0,0,0"
+    BackgroundColor="#fedfb7">
+
+    <!--  یک Grid ۳ ردیفه برای قرار دادن لوگو، فرم لاگین و فضای خالی  -->
+    <Grid RowDefinitions="*, *,1.8*">
+
+        <!--  لوگو یا تصویر بالا  -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <Image
+                Aspect="AspectFit"
+                HeightRequest="150"
+                Source="app_logo.png"
+                WidthRequest="150" />
+        </VerticalStackLayout>
+
+        <!--  فرم لاگین داخل یک کارت سفید با سایه  -->
+        <Frame
+            Grid.Row="1"
+            Margin="25,0"
+            Padding="15"
+            BackgroundColor="#6BFFFFFF"
+            BorderColor="LightGray"
+            CornerRadius="30"
+            HeightRequest="270">
+            <VerticalStackLayout Margin="0,0" Spacing="8">
+                <Frame
+                    Margin="0"
+                    Padding="5"
+                    BackgroundColor="#E1E2E5E9"
+                    BorderColor="Transparent"
+                    CornerRadius="30">
+                    <Entry
+                        x:Name="entryUsername"
+                        Margin="0,0"
+                        BackgroundColor="Transparent"
+                        FontSize="18"
+                        HeightRequest="40"
+                        HorizontalOptions="FillAndExpand"
+                        HorizontalTextAlignment="Center"
+                        Placeholder="نام کاربری"
+                        PlaceholderColor="#333333"
+                        TextColor="#333333" />
+                </Frame>
+                <Frame
+                    Margin="0"
+                    Padding="5"
+                    BackgroundColor="#E1E2E5E9"
+                    BorderColor="Transparent"
+                    CornerRadius="30">
+                    <Entry
+                        x:Name="entryPassword"
+                        Margin="0,0"
+                        BackgroundColor="Transparent"
+                        FontSize="18"
+                        HeightRequest="40"
+                        HorizontalOptions="FillAndExpand"
+                        HorizontalTextAlignment="Center"
+                        IsPassword="True"
+                        Placeholder="رمز عبور"
+                        PlaceholderColor="#333333"
+                        TextColor="#333333" />
+                </Frame>
+                <Grid Margin="0,10" ColumnDefinitions="*">
+                    <Button
+                        Grid.Column="0"
+                        Margin="100,0"
+                        Padding="5"
+                        BackgroundColor="#6200EE"
+                        Clicked="OnLoginClicked"
+                        CornerRadius="25"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HeightRequest="50"
+                        Text="ورود"
+                        TextColor="White" />
+                </Grid>
+
+                <Grid Margin="0,0" ColumnDefinitions="auto,*,auto">
+                    <Button
+                        Grid.Column="0"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        CornerRadius="25"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="فراموش رمز عبور"
+                        TextColor="Black" />
+                    <Button
+                        Grid.Column="2"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        Clicked="OnRegisterClicked"
+                        CornerRadius="25"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="ثبت نام"
+                        TextColor="Black" />
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!--  فضای خالی یا لینک فراموشی رمز  -->
+
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,249 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiGame.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="White">
+    <AbsoluteLayout>
+        <ScrollView AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">
+            <VerticalStackLayout
+                Margin="5,0,5,10"
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                AbsoluteLayout.LayoutFlags="All"
+                Spacing="0">
+                <HorizontalStackLayout
+                    Margin="10"
+                    IsVisible="False"
+                    Spacing="75">
+                    <Label
+                        x:Name="lblUserTitle"
+                        Margin="10"
+                        FontSize="14"
+                        HorizontalTextAlignment="Center" />
+                    <Button
+                        Clicked="btnLogout"
+                        FontSize="22"
+                        HorizontalOptions="Start"
+                        Text="خروج"
+                        WidthRequest="100" />
+                </HorizontalStackLayout>
+                <Grid
+                    Margin="0,10"
+                    ColumnDefinitions="Auto,*,Auto,*,Auto"
+                    HeightRequest="40">
+
+                    <!--  نمایش مرحله  -->
+                    <Frame
+                        Grid.Column="0"
+                        Padding="10,5"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        CornerRadius="20"
+                        HasShadow="False">
+                        <HorizontalStackLayout Spacing="8">
+                            <Image
+                                Source="stage_icon.png"
+                                ToolTipProperties.Text="مرحله"
+                                VerticalOptions="Center"
+                                WidthRequest="24" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Text="{Binding CurrentStage}"
+                                TextColor="#212121"
+                                VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  نمایش تعداد تاچ  -->
+                    <Frame
+                        x:Name="lblLimitTouchObj"
+                        Grid.Column="2"
+                        Padding="10,5"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        CornerRadius="20"
+                        HasShadow="False">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label
+                                x:Name="lblLimitTouch"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Text="{Binding LimitTouch}"
+                                TextColor="#212121"
+                                VerticalOptions="Center" />
+                            <Image
+                                Source="touch.png"
+                                ToolTipProperties.Text="تعداد لمس های باقی مانده"
+                                VerticalOptions="Center"
+                                WidthRequest="24" />
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  نمایش تعداد سکه  -->
+                    <Frame
+                        Grid.Column="4"
+                        Padding="10,5"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        CornerRadius="20"
+                        HasShadow="False">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Text="{Binding CoinCount}"
+                                TextColor="#212121"
+                                VerticalOptions="Center" />
+                            <Image
+                                Source="coin_icon.png"
+                                ToolTipProperties.Text="سکه ها"
+                                VerticalOptions="Center"
+                                WidthRequest="24" />
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                </Grid>
+
+                <Grid
+                    Margin="0,0,0,10"
+                    ColumnDefinitions="*"
+                    HorizontalOptions="FillAndExpand"
+                    RowDefinitions="Auto">
+                    <Frame
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        CornerRadius="30"
+                        HasShadow="False"
+                        HeightRequest="400"
+                        HorizontalOptions="Fill">
+                        <Frame.Shadow>
+                            <Shadow
+                                Opacity="0.5"
+                                Radius="10"
+                                Offset="0, 4" />
+                        </Frame.Shadow>
+                        <AbsoluteLayout x:Name="CanvasViewLay" BackgroundColor="Transparent">
+                            <GraphicsView
+                                x:Name="CanvasView"
+                                AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                                AbsoluteLayout.LayoutFlags="All"
+                                BackgroundColor="Transparent"
+                                Drawable="{Binding Drawable}"
+                                StartInteraction="OnCanvasTouched" />
+                        </AbsoluteLayout>
+                    </Frame>
+                </Grid>
+                <Grid HeightRequest="60" HorizontalOptions="FillAndExpand">
+                    <Frame
+                        x:Name="btnAnswerObj"
+                        Margin="11"
+                        Padding="0"
+                        BackgroundColor="BlanchedAlmond"
+                        BorderColor="Transparent"
+                        CornerRadius="30"
+                        HasShadow="True"
+                        HeightRequest="50"
+                        HorizontalOptions="Start"
+                        IsClippedToBounds="True"
+                        TranslationX="-5"
+                        VerticalOptions="Center"
+                        WidthRequest="50"
+                        ZIndex="1">
+                        <Grid>
+                            <Image
+                                HeightRequest="24"
+                                HorizontalOptions="Center"
+                                Source="check.png"
+                                VerticalOptions="Center"
+                                WidthRequest="24" />
+                            <Button
+                                BackgroundColor="Transparent"
+                                Clicked="btnAnswer"
+                                ToolTipProperties.Text="یافتم" />
+                        </Grid>
+                        <!--<Button Text="یافتم" FontSize="20" Clicked="btnAnswer" BackgroundColor="Transparent" TextColor="DarkGreen" />-->
+
+                    </Frame>
+
+
+                    <Frame
+                        Grid.Column="1"
+                        Margin="0"
+                        Padding="0"
+                        BackgroundColor="LightGray"
+                        BorderColor="Transparent"
+                        CornerRadius="30">
+                        <Entry
+                            x:Name="txtAnswer"
+                            Margin="20,0"
+                            AutomationId="txtAnswer"
+                            FontSize="22"
+                            HeightRequest="60"
+                            HorizontalOptions="Fill"
+                            HorizontalTextAlignment="End"
+                            Keyboard="Text"
+                            Placeholder="اسمش چیه؟"
+                            PlaceholderColor="DarkSlateGray"
+                            Text="{Binding Answer}"
+                            TextColor="DarkSlateGray" />
+                    </Frame>
+                </Grid>
+                <Grid
+                    x:Name="grid_anagram"
+                    ColumnDefinitions="*"
+                    HorizontalOptions="Fill"
+                    RowDefinitions="Auto">
+                    <Label
+                        x:Name="lblAnagram"
+                        Margin="10"
+                        FontSize="14"
+                        HorizontalTextAlignment="Center"
+                        Text="{Binding Anagram}" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid
+            x:Name="btnHelpGrid"
+            AbsoluteLayout.LayoutBounds="1,1,80,80"
+            AbsoluteLayout.LayoutFlags="PositionProportional"
+            HeightRequest="60"
+            WidthRequest="60">
+
+            <Image
+                HeightRequest="60"
+                HorizontalOptions="Center"
+                Source="help.png"
+                VerticalOptions="Center"
+                WidthRequest="60" />
+            <Button
+                BackgroundColor="Transparent"
+                Clicked="btnLetters"
+                ToolTipProperties.Text="نمایش حروف با پرداخت 10 سکه" />
+        </Grid>
+
+        <Grid
+            x:Name="btnRejectGrid"
+            AbsoluteLayout.LayoutBounds="0,1,80,80"
+            AbsoluteLayout.LayoutFlags="PositionProportional"
+            HeightRequest="60"
+            WidthRequest="60">
+
+            <Image
+                HeightRequest="60"
+                HorizontalOptions="Center"
+                Source="reject_stage.png"
+                VerticalOptions="Center"
+                WidthRequest="60" />
+            <Button
+                BackgroundColor="Transparent"
+                Clicked="btnNextWithCoin"
+                ToolTipProperties.Text="رد کردن مرحله با پرداخت 40 سکه" />
+        </Grid>
+
+    </AbsoluteLayout>
+</ContentPage>

@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiGame.Users"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="WhiteSmoke">
+    <AbsoluteLayout>
+        <ScrollView AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">
+            <VerticalStackLayout
+                Margin="20,0,20,10"
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                AbsoluteLayout.LayoutFlags="All"
+                Spacing="0">
+
+
+                <!--  Profile Header  -->
+
+                <Grid
+                    Margin="0,15,0,0"
+                    HorizontalOptions="Center"
+                    RowDefinitions="*,auto">
+
+                    <Frame
+                        Grid.Row="0"
+                        Margin="0"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        CornerRadius="60"
+                        HasShadow="False"
+                        HorizontalOptions="Center">
+                        <Image
+                            x:Name="previewImage"
+                            Aspect="AspectFill"
+                            HeightRequest="120"
+                            HorizontalOptions="Center"
+                            Source="user.png"
+                            VerticalOptions="Center"
+                            WidthRequest="120">
+                            <Image.Clip>
+                                <EllipseGeometry
+                                    Center="60,60"
+                                    RadiusX="60"
+                                    RadiusY="60" />
+                            </Image.Clip>
+                        </Image>
+                    </Frame>
+
+                    <HorizontalStackLayout
+                        Grid.Row="1"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Center">
+                        <Frame
+                            Margin="2"
+                            Padding="0"
+                            BackgroundColor="BlanchedAlmond"
+                            BorderColor="Transparent"
+                            CornerRadius="15"
+                            HasShadow="True"
+                            HeightRequest="30"
+                            HorizontalOptions="Start"
+                            IsClippedToBounds="True"
+                            VerticalOptions="Center"
+                            WidthRequest="30"
+                            ZIndex="1">
+                            <Grid>
+                                <Image
+                                    HeightRequest="16"
+                                    HorizontalOptions="Center"
+                                    Source="camera.png"
+                                    VerticalOptions="Center"
+                                    WidthRequest="16" />
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    Clicked="OnTakePhotoClicked"
+                                    ToolTipProperties.Text="گرفتن عکس از دوربین" />
+                            </Grid>
+
+                        </Frame>
+
+                        <Frame
+                            x:Name="btnSavePhotoFrame"
+                            Margin="2"
+                            Padding="0"
+                            BackgroundColor="BlanchedAlmond"
+                            BorderColor="Transparent"
+                            CornerRadius="15"
+                            HasShadow="True"
+                            HeightRequest="30"
+                            HorizontalOptions="Start"
+                            IsClippedToBounds="True"
+                            IsVisible="False"
+                            VerticalOptions="Center"
+                            WidthRequest="30"
+                            ZIndex="1">
+                            <Grid>
+                                <Image
+                                    HeightRequest="16"
+                                    HorizontalOptions="Center"
+                                    Source="check.png"
+                                    VerticalOptions="Center"
+                                    WidthRequest="16" />
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    Clicked="OnSavePhotoClicked"
+                                    ToolTipProperties.Text="ذخیره عکس" />
+                            </Grid>
+
+                        </Frame>
+
+                        <Frame
+                            Margin="2"
+                            Padding="0"
+                            BackgroundColor="BlanchedAlmond"
+                            BorderColor="Transparent"
+                            CornerRadius="15"
+                            HasShadow="True"
+                            HeightRequest="30"
+                            HorizontalOptions="Start"
+                            IsClippedToBounds="True"
+                            VerticalOptions="Center"
+                            WidthRequest="30"
+                            ZIndex="1">
+                            <Grid>
+                                <Image
+                                    HeightRequest="16"
+                                    HorizontalOptions="Center"
+                                    Source="photos.png"
+                                    VerticalOptions="Center"
+                                    WidthRequest="16" />
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    Clicked="OnPickPhotoClicked"
+                                    ToolTipProperties.Text="انتخاب از گالری" />
+                            </Grid>
+
+                        </Frame>
+                    </HorizontalStackLayout>
+
+                </Grid>
+
+                <!--  Name & Bio  -->
+                <Label
+                    x:Name="lblUserTitle"
+                    FontAttributes="Bold"
+                    FontSize="24"
+                    HorizontalOptions="Center"
+                    Text="Keyvan Javanmiri"
+                    TextColor="DarkSlateGray" />
+
+                <Grid
+                    Margin="0,0"
+                    ColumnDefinitions="Auto,*,Auto"
+                    ColumnSpacing="10"
+                    HeightRequest="40"
+                    HorizontalOptions="Center">
+
+                    <!--  نمایش مرحله  -->
+                    <Frame
+                        Grid.Column="0"
+                        Padding="10,5"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        CornerRadius="20"
+                        HasShadow="False">
+                        <HorizontalStackLayout Spacing="10">
+                            <Image
+                                Source="stage_icon.png"
+                                ToolTipProperties.Text="مرحله"
+                                VerticalOptions="Center"
+                                WidthRequest="24" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Text="{Binding CurrentStage}"
+                                TextColor="DarkSlateGray"
+                                VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  نمایش تعداد سکه  -->
+                    <Frame
+                        Grid.Column="2"
+                        Padding="10,5"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        CornerRadius="20"
+                        HasShadow="False">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Text="{Binding CoinCount}"
+                                TextColor="DarkSlateGray"
+                                VerticalOptions="Center" />
+                            <Image
+                                Source="coin_icon.png"
+                                ToolTipProperties.Text="سکه ها"
+                                VerticalOptions="Center"
+                                WidthRequest="24" />
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                </Grid>
+
+                <!--  Action Buttons  -->
+                <HorizontalStackLayout
+                    Margin="10,5"
+                    HorizontalOptions="Center"
+                    Spacing="15" />
+
+                <!--  Info Cards  -->
+                <VerticalStackLayout Spacing="15">
+                    <Frame
+                        Padding="10"
+                        BackgroundColor="White"
+                        BorderColor="Transparent"
+                        CornerRadius="25"
+                        HasShadow="True">
+                        <Grid RowDefinitions="auto,auto">
+                            <Label
+                                Grid.Row="0"
+                                FontAttributes="Bold"
+                                FontSize="10"
+                                HorizontalTextAlignment="End"
+                                Text="نام"
+                                TextColor="DarkSlateGray"
+                                VerticalTextAlignment="Center" />
+                            <Entry
+                                Grid.Row="1"
+                                Margin="5,0"
+                                AutomationId="txtAnswer"
+                                FontSize="14"
+                                HeightRequest="35"
+                                HorizontalOptions="Fill"
+                                HorizontalTextAlignment="End"
+                                Keyboard="Text"
+                                Placeholder="نام"
+                                PlaceholderColor="DarkSlateGray"
+                                Text="{Binding FirstName}"
+                                TextColor="DarkSlateGray" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame
+                        Padding="10"
+                        BackgroundColor="White"
+                        BorderColor="Transparent"
+                        CornerRadius="25"
+                        HasShadow="True">
+                        <Grid RowDefinitions="auto,auto">
+                            <Label
+                                Grid.Row="0"
+                                FontAttributes="Bold"
+                                FontSize="10"
+                                HorizontalTextAlignment="End"
+                                Text="نام خانوادگی"
+                                TextColor="DarkSlateGray"
+                                VerticalTextAlignment="Center" />
+                            <Entry
+                                Grid.Row="1"
+                                Margin="5,0"
+                                AutomationId="txtAnswer"
+                                FontSize="14"
+                                HorizontalOptions="Fill"
+                                HorizontalTextAlignment="End"
+                                Keyboard="Text"
+                                Placeholder="نام خانوادگی"
+                                PlaceholderColor="DarkSlateGray"
+                                Text="{Binding LastName}"
+                                TextColor="DarkSlateGray" />
+                        </Grid>
+                    </Frame>
+                </VerticalStackLayout>
+                <Grid Margin="0,10" ColumnDefinitions="auto,*,auto">
+                    <Button
+                        Grid.Column="0"
+                        Padding="20,10"
+                        BackgroundColor="#4CAF50"
+                        Clicked="OnUpdateProfileClicked"
+                        CornerRadius="25"
+                        Text="ویرایش پروفایل"
+                        TextColor="White" />
+                    <Button
+                        Grid.Column="2"
+                        Padding="20,10"
+                        BackgroundColor="#CB2323"
+                        Clicked="btnLogout"
+                        CornerRadius="25"
+                        Text="خروج"
+                        TextColor="White" />
+
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </AbsoluteLayout>
+</ContentPage>

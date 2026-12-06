@@ -1,0 +1,46 @@
+﻿@page "/signin"
+<PageTitle>SignIn</PageTitle>
+
+<h1>Sign In</h1>
+
+<EditForm Model="input" OnValidSubmit="SignInFunction" FormName="signin">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Username :</label>
+        <InputText @bind-Value="input.UserName" />
+        <ValidationMessage For="@(() => input.UserName)" />
+    </div>
+    <div>
+        <label>Password :</label>
+        <InputText @bind-Value="input.Password" type="password" />
+        <ValidationMessage For="@(() => input.Password)" />
+    </div>
+    <button type="submit">Login</button>
+</EditForm>
+
+@if (result != null)
+{
+    <div>
+        <strong>@result.Status</strong>: @result.Message
+    </div>
+}
+
+@code {
+    private LoginViewModel input = new LoginViewModel() { SignInType = SignInTypeEnum.Password };
+    private ResultViewModel? result;
+    private string? ReturnUrl { set; get; }
+    private async Task SignInFunction()
+    {
+        result = await client.LoginAsync(input);
+        if (result.Status == ResultStatusEnum.Success)
+        {
+            var absoluteUri = new Uri(NavigationManager.Uri);
+            var queryParam = HttpUtility.ParseQueryString(absoluteUri.Query);
+            ReturnUrl = queryParam["returnUrl"];
+            NavigationManager.NavigateTo(string.IsNullOrEmpty(ReturnUrl) ? "/" : $"/{ReturnUrl}");
+            //NavigationManager.NavigateTo("/");
+        }
+    }
+}

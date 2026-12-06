@@ -1,0 +1,100 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">BezanBebinUi</a>
+        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+    <nav class="flex-column">
+        <AuthorizeView>
+            <Authorized>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="#">
+                        <span class="bi bi-user" aria-hidden="true"></span> Hello, @userDetail.UserName
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/country">
+                        <span class="bi bi-duplicate" aria-hidden="true"></span> Country & State
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/gamelist">
+                        <span class="bi bi-color_swatch" aria-hidden="true"></span> Game list
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/category">
+                        <span class="bi bi-archive" aria-hidden="true"></span> Category
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/stage">
+                        <span class="bi bi-duplicate" aria-hidden="true"></span> Stage
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="logout">
+                        <span class="bi bi-logout" aria-hidden="true"></span> Logout
+                    </NavLink>
+                </div>
+            </Authorized>
+            <NotAuthorized>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                        <span class="bi bi-home" aria-hidden="true"></span> Home
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="signin">
+                        <span class="bi bi-login" aria-hidden="true"></span> Login
+                    </NavLink>
+                </div>
+            </NotAuthorized>
+        </AuthorizeView>
+    </nav>
+</div>
+
+@code {
+    private bool collapseNavMenu = true;
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+    UserResultViewModel userDetail = new UserResultViewModel();
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+
+    public async Task checkUserLogin()
+    {
+        var user = await authState.GetAuthenticationStateAsync();
+
+        if (user.User.Identity is not null && user.User.Identity.IsAuthenticated)
+        {
+            userDetail = await client.getUserDetail();
+        }
+        else
+        {
+            userDetail = new UserResultViewModel()
+            {
+                UserName = "Guest"
+            };
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await checkUserLogin();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await checkUserLogin();
+        }
+    }
+}

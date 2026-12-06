@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<views:Popup
+    x:Class="MauiGame.PopupCls.CustomPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui"
+    CanBeDismissedByTappingOutsideOfPopup="True"
+    Size="300,250"
+    Color="Transparent">
+
+    <Frame BackgroundColor="Aqua" CornerRadius="25">
+        <VerticalStackLayout
+            BackgroundColor="Blue"
+            HeightRequest="250"
+            WidthRequest="300">
+            <Label
+                FontSize="20"
+                HorizontalOptions="Center"
+                Text="این یک پاپ‌آپ است!" />
+            <Button Clicked="CloseButton_Clicked" Text="بستن" />
+        </VerticalStackLayout>
+    </Frame>
+
+</views:Popup>

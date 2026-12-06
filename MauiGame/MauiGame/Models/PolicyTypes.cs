@@ -1,0 +1,36 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+
+// dotnet add package Microsoft.AspNetCore.Authorization
+
+namespace MauiGame.Models;
+
+public static class PolicyTypes
+{
+    public const string RequireAdmin = nameof(RequireAdmin);
+    public const string RequireCustomer = nameof(RequireCustomer);
+    public const string RequireEmployee = nameof(RequireEmployee);
+    public const string RequireEmployeeOrCustomer = nameof(RequireEmployeeOrCustomer);
+
+    public static AuthorizationOptions AddAppPolicies(this AuthorizationOptions options)
+    {
+        if (options is null)
+        {
+            throw new ArgumentNullException(nameof(options));
+        }
+
+        options.AddPolicy(RequireAdmin, policy => policy.RequireRole(ConstantRoles.Admin));
+        options.AddPolicy(RequireCustomer,
+                          policy =>
+                              policy.RequireAssertion(context => context.User.HasClaim(claim =>
+                                                          string.Equals(claim.Type, ClaimTypes.Role,
+                                                                        StringComparison.Ordinal)
+                                                          && (string.Equals(claim.Value, ConstantRoles.Admin,
+                                                                            StringComparison.Ordinal) ||
+                                                              string.Equals(claim.Value,
+                                                                            ConstantRoles.User,
+                                                                            StringComparison.Ordinal)))
+                                                     ));
+        return options;
+    }
+}

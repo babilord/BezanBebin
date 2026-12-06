@@ -1,0 +1,36 @@
+﻿@using System.Net.Http
+@using System.Net.Http.Json
+@using Microsoft.AspNetCore.Components.Routing
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.WebAssembly.Http
+@using Microsoft.JSInterop
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Authorization
+@using System.Net.Http.Headers
+@using System.Web
+@using Microsoft.AspNetCore.Components.Forms
+
+@using BezanBebinUi.Services
+@using BezanBebinUi
+@using BezanBebinApi.ViewModel.Models.Enums.AuthEnum
+@using BezanBebinApi.ViewModel.Models.Enums.GlobalEnum
+@using BezanBebinApi.ViewModel.Models.ViewModels.AuthViewModel
+@using BezanBebinApi.ViewModel.Models.ViewModels.Global
+@using BezanBebinApi.ViewModel.Models.ViewModels.StageViewModel
+@using BezanBebinApi.ViewModel.Models.ViewModels.UserViewModel
+@using BezanBebinApi.ViewModel.Models.ViewModels.CategoryViewModel
+@using BezanBebinApi.ViewModel.Models.ViewModels.CountryViewModel
+@using BezanBebinApi.ViewModel.Models.ViewModels.GameListViewModel
+@using BezanBebinUi.Pages.Auth
+
+@inject CategoryService CategoryService
+@inject StageService StageService
+@inject CountryService CountryService
+@inject GameListService GameListService
+@inject IJSRuntime JS
+@inject Blazored.LocalStorage.ILocalStorageService localStorage
+@inject BezanBebinUi.Services.IClientAuthenticationService client
+@inject NavigationManager NavigationManager
+@inject IClientAuthenticationService AuthenticationService
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider authState

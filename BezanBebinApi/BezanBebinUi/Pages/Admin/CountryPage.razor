@@ -1,0 +1,360 @@
+﻿@page "/admin/country"
+<h3>Countrys</h3>
+
+<div class="d-flex justify-content-between my-2">
+    <input class="form-control w-25" @bind="searchText" placeholder="Search..." @oninput="SearchCountrys" />
+    <button class="btn btn-primary" @onclick="OpenCreateModal">Add Country</button>
+</div>
+
+
+@if (categories == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    @* <ul class="list-group ml-3" id="sortable">
+        
+    </ul> *@
+    <div class="accordion" id="root_element">
+        @foreach (var cat in categories)
+        {
+            @RenderCountryTree(cat, 0)
+        }
+    </div>
+}
+
+@if (isModalVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <EditForm class="modal-content" Model="editingCountry" OnValidSubmit="SaveCountry">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        @(editingCountry?.ParentId == null ? ((editingCountry?.Id == null) ? "Add Country" : "Edit Country") : ((editingCountry?.Id == null) ? "Add State" : "Edit State"))
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" @onclick="CloseModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>Name</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.Name" />
+                    </div>
+                    <div class="form-group">
+                        <label>Show</label>
+                        <InputCheckbox class="form-check-input mb-4" @bind-Value="editingCountry.Show" />
+                    </div>
+                    <div class="form-group">
+                        <label>DisplayOrder</label>
+                        <InputNumber class="form-control mb-2" @bind-Value="editingCountry.DisplayOrder" />
+                    </div>
+                    <div class="form-group">
+                        <label>TaxFee</label>
+                        <InputNumber class="form-control mb-2" @bind-Value="editingCountry.TaxFee" />
+                    </div>
+                    <div class="form-group">
+                        <label>PhoneCode</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.PhoneCode" />
+                    </div>
+                    <div class="form-group">
+                        <label>Capital</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.Capital" />
+                    </div>
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.Currency" />
+                    </div>
+                    <div class="form-group">
+                        <label>CurrencyName</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.CurrencyName" />
+                    </div>
+                    <div class="form-group">
+                        <label>Region</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.Region" />
+                    </div>
+                    <div class="form-group">
+                        <label>RegionId</label>
+                        <InputNumber class="form-control mb-2" @bind-Value="editingCountry.RegionId" />
+                    </div>
+                    <div class="form-group">
+                        <label>CountryId</label>
+                        <InputNumber class="form-control mb-2" @bind-Value="editingCountry.CountryId" />
+                    </div>
+                    <div class="form-group">
+                        <label>CountryCode</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.CountryCode" />
+                    </div>
+                    <div class="form-group">
+                        <label>StateCode</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.StateCode" />
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.Type" />
+                    </div>
+                    <div class="form-group">
+                        <label>Latitude</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.Latitude" />
+                    </div>
+                    <div class="form-group">
+                        <label>Longitude</label>
+                        <InputText class="form-control mb-2" @bind-Value="editingCountry.Longitude" />
+                    </div>
+                    <div class="form-group">
+                        <label>Parent Country</label>
+                        <InputSelect class="form-control mb-2" @bind-Value="editingCountry.ParentId">
+                            <option value="">-- بدون والد --</option>
+                            @foreach (var cat in allCountrys)
+                            {
+                                if (editingCountry.Id != cat.Id)
+                                {
+                                    <option value="@cat.Id">@cat.Name</option>
+                                }
+                            }
+                        </InputSelect>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancel</button>
+                </div>
+
+            </EditForm>
+        </div>
+    </div>
+}
+
+@if (isDeleteConfirmVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Delete</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this country?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" @onclick="DeleteConfirmed">Yes</button>
+                    <button class="btn btn-secondary" @onclick="() => isDeleteConfirmVisible = false">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div aria-live="polite" aria-atomic="true" style="position: fixed; bottom: 1rem; right: 1rem; z-index: 9999;">
+    <div id="blazor-toast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header @toastHeaderClass">
+            <strong class="mr-auto">@toastTitle</strong>
+            <small class="text-muted">Now</small>
+            <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close" @onclick="HideToast">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="toast-body">
+            @toastMessage
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<CountryResultViewModel>? categories;
+    private List<CountryResultViewModel> allCountrys = new List<CountryResultViewModel>();
+    private CountryRequestViewModel editingCountry = new() { Show = false };
+    private bool isModalVisible = false;
+    private bool isDeleteConfirmVisible = false;
+    private int? countryIdToDelete = null;
+    private string searchText = "";
+    private int currentPage = 1;
+    private const int perPage = 5;
+
+    private string toastMessage = "";
+    private string toastTitle = "";
+    private string toastHeaderClass = "bg-success text-white";
+
+    private bool CanGoPrevious => currentPage > 1;
+    private bool CanGoNext => categories?.Count == perPage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCountrys();
+        allCountrys = await CountryService.GetCountrys(currentPage, 100, searchText);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("initializeDragDrop", DotNetObjectReference.Create(this));
+        }
+    }
+
+    async Task LoadCountrys() => categories = await CountryService.GetCountrys(currentPage, perPage, searchText);
+    async Task SearchCountrys(ChangeEventArgs _) { currentPage = 1; await LoadCountrys(); }
+
+    async Task OpenCreateModal()
+    {
+        editingCountry = new CountryRequestViewModel() { Show = false };
+        isModalVisible = true;
+    }
+
+    async Task OpenEditModal(int id)
+    {
+        editingCountry = await CountryService.GetCountryById(id) ?? new CountryRequestViewModel() { Show = false };
+        isModalVisible = true;
+    }
+
+    void CloseModal()
+    {
+        isModalVisible = false;
+        editingCountry = new CountryRequestViewModel() { Show = false };
+    }
+
+    async Task SaveCountry()
+    {
+        if (string.IsNullOrWhiteSpace(editingCountry.Name))
+        {
+            await ShowToast("Title is required", "warning");
+            return;
+        }
+
+        var form = new MultipartFormDataContent();
+        if (editingCountry.Id.HasValue)
+            form.Add(new StringContent(editingCountry.Id.ToString()), "Id");
+
+        form.Add(new StringContent(editingCountry.Name ?? ""), "Name");
+        form.Add(new StringContent(editingCountry.Show.ToString()), "Show");
+        form.Add(new StringContent(editingCountry.DisplayOrder.ToString()), "DisplayOrder");
+        form.Add(new StringContent(editingCountry.TaxFee.ToString()), "TaxFee");
+        form.Add(new StringContent(editingCountry.PhoneCode ?? ""), "PhoneCode");
+        form.Add(new StringContent(editingCountry.Capital ?? ""), "Capital");
+        form.Add(new StringContent(editingCountry.Currency ?? ""), "Currency");
+        form.Add(new StringContent(editingCountry.CurrencyName ?? ""), "CurrencyName");
+        form.Add(new StringContent(editingCountry.Region ?? ""), "Region");
+        form.Add(new StringContent(editingCountry.RegionId.ToString()), "RegionId");
+        form.Add(new StringContent(editingCountry.CountryId.ToString()), "CountryId");
+        form.Add(new StringContent(editingCountry.CountryCode ?? ""), "CountryCode");
+        form.Add(new StringContent(editingCountry.StateCode ?? ""), "StateCode");
+        form.Add(new StringContent(editingCountry.Type ?? ""), "Type");
+        form.Add(new StringContent(editingCountry.Latitude ?? ""), "Latitude");
+        form.Add(new StringContent(editingCountry.Longitude ?? ""), "Longitude");
+
+        form.Add(new StringContent(editingCountry.ParentId?.ToString() ?? ""), "ParentId");
+
+
+        var status = await CountryService.CreateOrUpdateCountry(form);
+        CloseModal();
+        await LoadCountrys();
+        if (status.IsSuccessStatusCode)
+        {
+            var result = await status.Content.ReadFromJsonAsync<ResultViewModel>();
+            if (result.Status == ResultStatusEnum.Success)
+            {
+                await ShowToast("Country saved successfully", "success");
+                return;
+            }
+        }
+
+        await ShowToast("Country saved Error", "error");
+    }
+
+    void ConfirmDeleteCountry(int id)
+    {
+        countryIdToDelete = id;
+        isDeleteConfirmVisible = true;
+    }
+
+    async Task DeleteConfirmed()
+    {
+        if (countryIdToDelete.HasValue)
+        {
+            await CountryService.DeleteCountry(countryIdToDelete.Value);
+            countryIdToDelete = null;
+            isDeleteConfirmVisible = false;
+            await LoadCountrys();
+            await ShowToast("Country deleted successfully", "success");
+        }
+    }
+
+    async Task NextPage() { currentPage++; await LoadCountrys(); }
+    async Task PreviousPage() { if (currentPage > 1) currentPage--; await LoadCountrys(); }
+
+    async Task ShowToast(string message, string type = "success")
+    {
+        toastMessage = message;
+        toastTitle = type switch
+        {
+            "success" => "Success",
+            "error" => "Error",
+            "warning" => "Warning",
+            "info" => "Info",
+            _ => "Message"
+        };
+
+        toastHeaderClass = type switch
+        {
+            "success" => "bg-success text-white",
+            "error" => "bg-danger text-white",
+            "warning" => "bg-warning text-dark",
+            "info" => "bg-info text-dark",
+            _ => "bg-secondary text-white"
+        };
+
+        await JS.InvokeVoidAsync("showBootstrap4Toast");
+    }
+
+    async Task HideToast() => await JS.InvokeVoidAsync("hideBootstrap4Toast");
+
+    [JSInvokable]
+    public async Task UpdateOrder(List<string> orderedIds)
+    {
+        //await CountryService.UpdateOrder(orderedIds.Select(int.Parse).ToList());
+        await LoadCountrys();
+    }
+
+    RenderFragment RenderCountryTree(CountryResultViewModel country, int level) => __builder =>
+    {
+
+        <div class="card">
+            <div class="card-header" id="headingOne">
+                <h2 class="mb-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>
+                            <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse"
+                                    data-target="#collapse-@country.Id" aria-expanded="false" aria-controls="collapse-@country.Id">
+                                @country.Name <InputCheckbox class="form-check-input mb-4" DisplayName="Show" @bind-Value="country.Show" />
+                            </button>
+                        </span>
+                        <span>
+                            <button class="btn btn-sm btn-warning" @onclick="() => OpenEditModal(country.Id.Value)">Edit</button>
+                            <button class="btn btn-sm btn-danger" @onclick="() => ConfirmDeleteCountry(country.Id.Value)">Delete</button>
+                        </span>
+                    </div>
+                </h2>
+            </div>
+            @if (country.CountryStateList?.Any() == true)
+            {
+                <div id="collapse-@country.Id" class="collapse" aria-labelledby="headingOne" data-parent="#root_element@(level == 0 ? "" : "_" + country.Id.ToString())">
+                    <div class="card-body">
+                        <div class="accordion" id="root_element_@country.Id">
+                            @foreach (var child in country.CountryStateList)
+                            {
+                                __builder.AddContent(9, RenderCountryTree(child, level + 1));
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        ;
+
+    };
+}

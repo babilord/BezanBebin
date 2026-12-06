@@ -1,0 +1,2153 @@
+html,
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: #0366d6;
+}
+
+.spinner {
+  border: 16px solid silver !important;
+  border-top: 16px solid #337ab7 !important;
+  border-radius: 50% !important;
+  width: 80px !important;
+  height: 80px !important;
+  animation: spin 700ms linear infinite !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%);
+  position: absolute !important;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.room-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  background-size: cover !important;
+  border: 3px solid green;
+  position: relative;
+}
+
+.room-image-title {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: green;
+  color: white;
+  padding: 0px 6px;
+  display: inline-block;
+}
+
+.content {
+  padding-top: 1.1rem;
+}
+
+.valid.modified:not([type="checkbox"]) {
+  outline: 1px solid #26b050;
+}
+
+.invalid {
+  outline: 1px solid red;
+}
+
+.validation-message {
+  color: red;
+}
+
+#blazor-error-ui {
+  background: lightyellow;
+  bottom: 0;
+  box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+  display: none;
+  left: 0;
+  padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+  cursor: pointer;
+  position: absolute;
+  right: 0.75rem;
+  top: 0.5rem;
+}
+
+#logreg-forms {
+  width: 412px;
+  margin: 10vh auto;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+#logreg-forms form {
+  width: 100%;
+  max-width: 410px;
+  padding: 15px;
+  margin: auto;
+}
+
+#logreg-forms .form-control {
+  position: relative;
+  box-sizing: border-box;
+  height: auto;
+  padding: 10px;
+  font-size: 16px;
+}
+
+#logreg-forms .form-control:focus {
+  z-index: 2;
+}
+
+#logreg-forms .form-signin input[type="email"] {
+  margin-bottom: -1px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+#logreg-forms .form-signin input[type="password"] {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+#logreg-forms .social-login {
+  width: 390px;
+  margin: 0 auto;
+  margin-bottom: 14px;
+}
+
+#logreg-forms .social-btn {
+  font-weight: 100;
+  color: white;
+  width: 190px;
+  font-size: 0.9rem;
+}
+
+#logreg-forms a {
+  display: block;
+  padding-top: 10px;
+  color: lightseagreen;
+}
+
+#logreg-form .lines {
+  width: 200px;
+  border: 1px solid red;
+}
+
+#logreg-forms button[type="submit"] {
+  margin-top: 10px;
+}
+
+.facebook-btn {
+  background-color: #3c589c;
+  color: white;
+}
+
+.google-btn {
+  background-color: #dd4b39;
+  color: white;
+}
+
+#logreg-forms .form-reset,
+#logreg-forms .form-signup {
+  display: none;
+}
+
+#logreg-forms .form-signup .social-btn {
+  width: 210px;
+}
+
+#logreg-forms .form-signup input {
+  margin-bottom: 2px;
+}
+
+.form-signup .social-login {
+  width: 210px !important;
+  margin: 0 auto;
+}
+
+.bi-icon_trash {
+    -webkit-mask: url(../images/icon/Icon_Trash.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Trash.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_trophy {
+    -webkit-mask: url(../images/icon/Icon_Trophy.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Trophy.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_upload {
+    -webkit-mask: url(../images/icon/Icon_Upload.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Upload.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_user {
+    -webkit-mask: url(../images/icon/Icon_User.svg) no-repeat center;
+    mask: url(../images/icon/Icon_User.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_user_check {
+    -webkit-mask: url(../images/icon/Icon_User_Check.svg) no-repeat center;
+    mask: url(../images/icon/Icon_User_Check.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_user_minus {
+    -webkit-mask: url(../images/icon/Icon_User_Minus.svg) no-repeat center;
+    mask: url(../images/icon/Icon_User_Minus.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_video {
+    -webkit-mask: url(../images/icon/Icon_Video.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Video.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_view {
+    -webkit-mask: url(../images/icon/Icon_View.svg) no-repeat center;
+    mask: url(../images/icon/Icon_View.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_x_circle {
+    -webkit-mask: url(../images/icon/Icon_X_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Icon_X_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-in_icon_zoom {
+    -webkit-mask: url(../images/icon/In_Icon_Zoom.svg) no-repeat center;
+    mask: url(../images/icon/In_Icon_Zoom.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-inbox {
+    -webkit-mask: url(../images/icon/Inbox.svg) no-repeat center;
+    mask: url(../images/icon/Inbox.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-inbox_in {
+    -webkit-mask: url(../images/icon/Inbox_In.svg) no-repeat center;
+    mask: url(../images/icon/Inbox_In.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-incoming_phone {
+    -webkit-mask: url(../images/icon/Incoming_Phone.svg) no-repeat center;
+    mask: url(../images/icon/Incoming_Phone.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-key {
+    -webkit-mask: url(../images/icon/Key.svg) no-repeat center;
+    mask: url(../images/icon/Key.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-left_arrow_circle {
+    -webkit-mask: url(../images/icon/Left_Arrow_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Left_Arrow_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-left_chevron_double {
+    -webkit-mask: url(../images/icon/Left_Chevron_Double.svg) no-repeat center;
+    mask: url(../images/icon/Left_Chevron_Double.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-left_narrow_arrow {
+    -webkit-mask: url(../images/icon/Left_Narrow_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Left_Narrow_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-library {
+    -webkit-mask: url(../images/icon/Library.svg) no-repeat center;
+    mask: url(../images/icon/Library.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-link {
+    -webkit-mask: url(../images/icon/Link.svg) no-repeat center;
+    mask: url(../images/icon/Link.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-location_marker {
+    -webkit-mask: url(../images/icon/Location_Marker.svg) no-repeat center;
+    mask: url(../images/icon/Location_Marker.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-login {
+    -webkit-mask: url(../images/icon/Login.svg) no-repeat center;
+    mask: url(../images/icon/Login.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-logout {
+    -webkit-mask: url(../images/icon/Logout.svg) no-repeat center;
+    mask: url(../images/icon/Logout.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-mail {
+    -webkit-mask: url(../images/icon/Mail.svg) no-repeat center;
+    mask: url(../images/icon/Mail.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-map {
+    -webkit-mask: url(../images/icon/Map.svg) no-repeat center;
+    mask: url(../images/icon/Map.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-mark_circle_question {
+    -webkit-mask: url(../images/icon/Mark_Circle_Question.svg) no-repeat center;
+    mask: url(../images/icon/Mark_Circle_Question.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-menu_1_alt_menu_alt {
+    -webkit-mask: url(../images/icon/Menu_1_Alt_Menu_Alt.svg) no-repeat center;
+    mask: url(../images/icon/Menu_1_Alt_Menu_Alt.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-microphone {
+    -webkit-mask: url(../images/icon/Microphone.svg) no-repeat center;
+    mask: url(../images/icon/Microphone.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-minus_sm {
+    -webkit-mask: url(../images/icon/Minus_Sm.svg) no-repeat center;
+    mask: url(../images/icon/Minus_Sm.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-missed_phone_call {
+    -webkit-mask: url(../images/icon/Missed_Phone_Call.svg) no-repeat center;
+    mask: url(../images/icon/Missed_Phone_Call.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-more_icon_horiz {
+    -webkit-mask: url(../images/icon/More_Icon_Horiz.svg) no-repeat center;
+    mask: url(../images/icon/More_Icon_Horiz.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-music_icon {
+    -webkit-mask: url(../images/icon/Music_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Music_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-music_note {
+    -webkit-mask: url(../images/icon/Music_Note.svg) no-repeat center;
+    mask: url(../images/icon/Music_Note.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-news_icon {
+    -webkit-mask: url(../images/icon/News_Icon.svg) no-repeat center;
+    mask: url(../images/icon/News_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-newspaper {
+    -webkit-mask: url(../images/icon/Newspaper.svg) no-repeat center;
+    mask: url(../images/icon/Newspaper.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-out_zoom_icon {
+    -webkit-mask: url(../images/icon/Out_Zoom_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Out_Zoom_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-outgoing_phone {
+    -webkit-mask: url(../images/icon/Outgoing_Phone.svg) no-repeat center;
+    mask: url(../images/icon/Outgoing_Phone.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-paper_airplane {
+    -webkit-mask: url(../images/icon/Paper_Airplane.svg) no-repeat center;
+    mask: url(../images/icon/Paper_Airplane.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-plus {
+    -webkit-mask: url(../images/icon/Plus.svg) no-repeat center;
+    mask: url(../images/icon/Plus.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-plus_icon_circle {
+    -webkit-mask: url(../images/icon/Plus_Icon_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Plus_Icon_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-plus_square_icon {
+    -webkit-mask: url(../images/icon/Plus_Square_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Plus_Square_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-puzzle {
+    -webkit-mask: url(../images/icon/Puzzle.svg) no-repeat center;
+    mask: url(../images/icon/Puzzle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-puzzle_icon {
+    -webkit-mask: url(../images/icon/Puzzle_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Puzzle_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-qrcode {
+    -webkit-mask: url(../images/icon/Qrcode.svg) no-repeat center;
+    mask: url(../images/icon/Qrcode.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-refresh {
+    -webkit-mask: url(../images/icon/Refresh.svg) no-repeat center;
+    mask: url(../images/icon/Refresh.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-refresh_icon {
+    -webkit-mask: url(../images/icon/Refresh_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Refresh_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-reply {
+    -webkit-mask: url(../images/icon/Reply.svg) no-repeat center;
+    mask: url(../images/icon/Reply.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-right_arrow {
+    -webkit-mask: url(../images/icon/Right_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Right_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-right_circle_arrow {
+    -webkit-mask: url(../images/icon/Right_Circle_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Right_Circle_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-rss {
+    -webkit-mask: url(../images/icon/Rss.svg) no-repeat center;
+    mask: url(../images/icon/Rss.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-save {
+    -webkit-mask: url(../images/icon/Save.svg) no-repeat center;
+    mask: url(../images/icon/Save.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-save_as {
+    -webkit-mask: url(../images/icon/Save_As.svg) no-repeat center;
+    mask: url(../images/icon/Save_As.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-scale {
+    -webkit-mask: url(../images/icon/Scale.svg) no-repeat center;
+    mask: url(../images/icon/Scale.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-scissors {
+    -webkit-mask: url(../images/icon/Scissors.svg) no-repeat center;
+    mask: url(../images/icon/Scissors.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-search {
+    -webkit-mask: url(../images/icon/Search.svg) no-repeat center;
+    mask: url(../images/icon/Search.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-search_circle {
+    -webkit-mask: url(../images/icon/Search_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Search_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-search_document {
+    -webkit-mask: url(../images/icon/Search_Document.svg) no-repeat center;
+    mask: url(../images/icon/Search_Document.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-search_icon {
+    -webkit-mask: url(../images/icon/Search_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Search_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-selector {
+    -webkit-mask: url(../images/icon/Selector.svg) no-repeat center;
+    mask: url(../images/icon/Selector.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-server {
+    -webkit-mask: url(../images/icon/Server.svg) no-repeat center;
+    mask: url(../images/icon/Server.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-sort_descending {
+    -webkit-mask: url(../images/icon/Sort_Descending.svg) no-repeat center;
+    mask: url(../images/icon/Sort_Descending.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-sparkles {
+    -webkit-mask: url(../images/icon/Sparkles.svg) no-repeat center;
+    mask: url(../images/icon/Sparkles.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-speaker_icon {
+    -webkit-mask: url(../images/icon/Speaker_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Speaker_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-square_icon_minus {
+    -webkit-mask: url(../images/icon/Square_Icon_Minus.svg) no-repeat center;
+    mask: url(../images/icon/Square_Icon_Minus.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-square_x_icon {
+    -webkit-mask: url(../images/icon/Square_X_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Square_X_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-status_offline {
+    -webkit-mask: url(../images/icon/Status_Offline.svg) no-repeat center;
+    mask: url(../images/icon/Status_Offline.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-status_online {
+    -webkit-mask: url(../images/icon/Status_Online.svg) no-repeat center;
+    mask: url(../images/icon/Status_Online.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-stop {
+    -webkit-mask: url(../images/icon/Stop.svg) no-repeat center;
+    mask: url(../images/icon/Stop.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-store_icon {
+    -webkit-mask: url(../images/icon/Store_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Store_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-support {
+    -webkit-mask: url(../images/icon/Support.svg) no-repeat center;
+    mask: url(../images/icon/Support.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-tag {
+    -webkit-mask: url(../images/icon/Tag.svg) no-repeat center;
+    mask: url(../images/icon/Tag.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-tag_icon {
+    -webkit-mask: url(../images/icon/Tag_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Tag_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-tax_receipt {
+    -webkit-mask: url(../images/icon/Tax_Receipt.svg) no-repeat center;
+    mask: url(../images/icon/Tax_Receipt.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-terminal {
+    -webkit-mask: url(../images/icon/Terminal.svg) no-repeat center;
+    mask: url(../images/icon/Terminal.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-thumb_up_icon {
+    -webkit-mask: url(../images/icon/Thumb_Up_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Thumb_Up_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-ticket {
+    -webkit-mask: url(../images/icon/Ticket.svg) no-repeat center;
+    mask: url(../images/icon/Ticket.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-translate {
+    -webkit-mask: url(../images/icon/Translate.svg) no-repeat center;
+    mask: url(../images/icon/Translate.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-transparent_cube {
+    -webkit-mask: url(../images/icon/Transparent_Cube.svg) no-repeat center;
+    mask: url(../images/icon/Transparent_Cube.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-trending_icon_up {
+    -webkit-mask: url(../images/icon/Trending_Icon_Up.svg) no-repeat center;
+    mask: url(../images/icon/Trending_Icon_Up.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-trending_up {
+    -webkit-mask: url(../images/icon/Trending_Up.svg) no-repeat center;
+    mask: url(../images/icon/Trending_Up.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-up_arrow_circle {
+    -webkit-mask: url(../images/icon/Up_Arrow_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Up_Arrow_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-up_arrow_narrow {
+    -webkit-mask: url(../images/icon/Up_Arrow_Narrow.svg) no-repeat center;
+    mask: url(../images/icon/Up_Arrow_Narrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-up_thumb {
+    -webkit-mask: url(../images/icon/Up_Thumb.svg) no-repeat center;
+    mask: url(../images/icon/Up_Thumb.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-upload_cloud {
+    -webkit-mask: url(../images/icon/Upload_Cloud.svg) no-repeat center;
+    mask: url(../images/icon/Upload_Cloud.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-user {
+    -webkit-mask: url(../images/icon/User.svg) no-repeat center;
+    mask: url(../images/icon/User.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-user_add {
+    -webkit-mask: url(../images/icon/User_Add.svg) no-repeat center;
+    mask: url(../images/icon/User_Add.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-user_group {
+    -webkit-mask: url(../images/icon/User_Group.svg) no-repeat center;
+    mask: url(../images/icon/User_Group.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-user_icon_plus {
+    -webkit-mask: url(../images/icon/User_Icon_Plus.svg) no-repeat center;
+    mask: url(../images/icon/User_Icon_Plus.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-user_remove {
+    -webkit-mask: url(../images/icon/User_Remove.svg) no-repeat center;
+    mask: url(../images/icon/User_Remove.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-variable {
+    -webkit-mask: url(../images/icon/Variable.svg) no-repeat center;
+    mask: url(../images/icon/Variable.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-video_camera {
+    -webkit-mask: url(../images/icon/Video_Camera.svg) no-repeat center;
+    mask: url(../images/icon/Video_Camera.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-view_grid {
+    -webkit-mask: url(../images/icon/View_Grid.svg) no-repeat center;
+    mask: url(../images/icon/View_Grid.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-view_list {
+    -webkit-mask: url(../images/icon/View_List.svg) no-repeat center;
+    mask: url(../images/icon/View_List.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-volume_off {
+    -webkit-mask: url(../images/icon/Volume_Off.svg) no-repeat center;
+    mask: url(../images/icon/Volume_Off.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-wifi {
+    -webkit-mask: url(../images/icon/Wifi.svg) no-repeat center;
+    mask: url(../images/icon/Wifi.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-x {
+    -webkit-mask: url(../images/icon/X.svg) no-repeat center;
+    mask: url(../images/icon/X.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-x_circle {
+    -webkit-mask: url(../images/icon/X_Circle.svg) no-repeat center;
+    mask: url(../images/icon/X_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-zoom_in {
+    -webkit-mask: url(../images/icon/Zoom_In.svg) no-repeat center;
+    mask: url(../images/icon/Zoom_In.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-archive_icon {
+    -webkit-mask: url(../images/icon/Archive_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Archive_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-arrow_down_icon {
+    -webkit-mask: url(../images/icon/Arrow_Down_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Arrow_Down_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-arrow_left_icon {
+    -webkit-mask: url(../images/icon/Arrow_Left_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Arrow_Left_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-bookmark_icon {
+    -webkit-mask: url(../images/icon/Bookmark_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Bookmark_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-briefcase_icon {
+    -webkit-mask: url(../images/icon/Briefcase_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Briefcase_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-browser_icon {
+    -webkit-mask: url(../images/icon/Browser_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Browser_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-building_icon {
+    -webkit-mask: url(../images/icon/Building_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Building_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-calander_icon {
+    -webkit-mask: url(../images/icon/Calander_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Calander_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-call_icon_outgoing {
+    -webkit-mask: url(../images/icon/Call_Icon_Outgoing.svg) no-repeat center;
+    mask: url(../images/icon/Call_Icon_Outgoing.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cart_icon {
+    -webkit-mask: url(../images/icon/Cart_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Cart_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-clipboard_icon {
+    -webkit-mask: url(../images/icon/Clipboard_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Clipboard_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-closed_icon_lock {
+    -webkit-mask: url(../images/icon/Closed_Icon_Lock.svg) no-repeat center;
+    mask: url(../images/icon/Closed_Icon_Lock.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-currency_icon_dollar {
+    -webkit-mask: url(../images/icon/Currency_Icon_Dollar.svg) no-repeat center;
+    mask: url(../images/icon/Currency_Icon_Dollar.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-dashboard_icon {
+    -webkit-mask: url(../images/icon/Dashboard_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Dashboard_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-desktop_icon {
+    -webkit-mask: url(../images/icon/Desktop_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Desktop_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-discount_icon {
+    -webkit-mask: url(../images/icon/Discount_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Discount_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-download_icon {
+    -webkit-mask: url(../images/icon/Download_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Download_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-file_blank_icon {
+    -webkit-mask: url(../images/icon/File_Blank_Icon.svg) no-repeat center;
+    mask: url(../images/icon/File_Blank_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-file_icon {
+    -webkit-mask: url(../images/icon/File_Icon.svg) no-repeat center;
+    mask: url(../images/icon/File_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-film_icon {
+    -webkit-mask: url(../images/icon/Film_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Film_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-flag_icon {
+    -webkit-mask: url(../images/icon/Flag_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Flag_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-folder_icon {
+    -webkit-mask: url(../images/icon/Folder_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Folder_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-graph_icon_bar {
+    -webkit-mask: url(../images/icon/Graph_Icon_Bar.svg) no-repeat center;
+    mask: url(../images/icon/Graph_Icon_Bar.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-happy_emotion_icon {
+    -webkit-mask: url(../images/icon/Happy_Emotion_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Happy_Emotion_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-heart_icon {
+    -webkit-mask: url(../images/icon/Heart_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Heart_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-help_icon {
+    -webkit-mask: url(../images/icon/Help_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Help_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-home_icon {
+    -webkit-mask: url(../images/icon/Home_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Home_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_announcement {
+    -webkit-mask: url(../images/icon/Icon_Announcement.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Announcement.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_book {
+    -webkit-mask: url(../images/icon/Icon_Book.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Book.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_call {
+    -webkit-mask: url(../images/icon/Icon_Call.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Call.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_call_incoming {
+    -webkit-mask: url(../images/icon/Icon_Call_Incoming.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Call_Incoming.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_camera {
+    -webkit-mask: url(../images/icon/Icon_Camera.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Camera.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_chat {
+    -webkit-mask: url(../images/icon/Icon_Chat.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Chat.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_clip {
+    -webkit-mask: url(../images/icon/Icon_Clip.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Clip.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_clock {
+    -webkit-mask: url(../images/icon/Icon_Clock.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Clock.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_code {
+    -webkit-mask: url(../images/icon/Icon_Code.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Code.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_cog {
+    -webkit-mask: url(../images/icon/Icon_Cog.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Cog.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_comment {
+    -webkit-mask: url(../images/icon/Icon_Comment.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Comment.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_compass {
+    -webkit-mask: url(../images/icon/Icon_Compass.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Compass.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_down_thumb {
+    -webkit-mask: url(../images/icon/Icon_Down_Thumb.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Down_Thumb.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_duplicate {
+    -webkit-mask: url(../images/icon/Icon_Duplicate.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Duplicate.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_edit {
+    -webkit-mask: url(../images/icon/Icon_Edit.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Edit.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_emotion_sad {
+    -webkit-mask: url(../images/icon/Icon_Emotion_Sad.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Emotion_Sad.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_exclamation {
+    -webkit-mask: url(../images/icon/Icon_Exclamation.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Exclamation.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_external_link {
+    -webkit-mask: url(../images/icon/Icon_External_Link.svg) no-repeat center;
+    mask: url(../images/icon/Icon_External_Link.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_globe {
+    -webkit-mask: url(../images/icon/Icon_Globe.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Globe.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_grid {
+    -webkit-mask: url(../images/icon/Icon_Grid.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Grid.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_group {
+    -webkit-mask: url(../images/icon/Icon_Group.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Group.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_hashtag {
+    -webkit-mask: url(../images/icon/Icon_Hashtag.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Hashtag.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_key {
+    -webkit-mask: url(../images/icon/Icon_Key.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Key.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_link {
+    -webkit-mask: url(../images/icon/Icon_Link.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Link.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_mail {
+    -webkit-mask: url(../images/icon/Icon_Mail.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Mail.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_map {
+    -webkit-mask: url(../images/icon/Icon_Map.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Map.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_minus_file {
+    -webkit-mask: url(../images/icon/Icon_Minus_File.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Minus_File.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_minus_folder {
+    -webkit-mask: url(../images/icon/Icon_Minus_Folder.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Minus_Folder.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_open_lock {
+    -webkit-mask: url(../images/icon/Icon_Open_Lock.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Open_Lock.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_symbol_at {
+    -webkit-mask: url(../images/icon/Icon_Symbol_At.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Symbol_At.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-image_icon {
+    -webkit-mask: url(../images/icon/Image_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Image_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-inbox_icon {
+    -webkit-mask: url(../images/icon/Inbox_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Inbox_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-information_icon {
+    -webkit-mask: url(../images/icon/Information_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Information_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-location_icon {
+    -webkit-mask: url(../images/icon/Location_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Location_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-menu_icon {
+    -webkit-mask: url(../images/icon/Menu_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Menu_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-microphone_icon {
+    -webkit-mask: url(../images/icon/Microphone_Icon.svg) no-repeat center;
+    mask: url(../images/icon/Microphone_Icon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-minus_icon_circle {
+    -webkit-mask: url(../images/icon/Minus_Icon_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Minus_Icon_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-plus_icon_file {
+    -webkit-mask: url(../images/icon/Plus_Icon_File.svg) no-repeat center;
+    mask: url(../images/icon/Plus_Icon_File.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-plus_icon_folder {
+    -webkit-mask: url(../images/icon/Plus_Icon_Folder.svg) no-repeat center;
+    mask: url(../images/icon/Plus_Icon_Folder.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-right_icon_arrow {
+    -webkit-mask: url(../images/icon/Right_Icon_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Right_Icon_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-up_icon_arrow {
+    -webkit-mask: url(../images/icon/Up_Icon_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Up_Icon_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-alt_pencil {
+    -webkit-mask: url(../images/icon/Alt_Pencil.svg) no-repeat center;
+    mask: url(../images/icon/Alt_Pencil.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-annotation {
+    -webkit-mask: url(../images/icon/Annotation.svg) no-repeat center;
+    mask: url(../images/icon/Annotation.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-arrow_narrow_right {
+    -webkit-mask: url(../images/icon/Arrow_Narrow_Right.svg) no-repeat center;
+    mask: url(../images/icon/Arrow_Narrow_Right.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-arrows_expand {
+    -webkit-mask: url(../images/icon/Arrows_Expand.svg) no-repeat center;
+    mask: url(../images/icon/Arrows_Expand.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-backspace {
+    -webkit-mask: url(../images/icon/Backspace.svg) no-repeat center;
+    mask: url(../images/icon/Backspace.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-bar_chart {
+    -webkit-mask: url(../images/icon/Bar_Chart.svg) no-repeat center;
+    mask: url(../images/icon/Bar_Chart.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-bookmark {
+    -webkit-mask: url(../images/icon/Bookmark.svg) no-repeat center;
+    mask: url(../images/icon/Bookmark.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-calculator {
+    -webkit-mask: url(../images/icon/Calculator.svg) no-repeat center;
+    mask: url(../images/icon/Calculator.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-calendar {
+    -webkit-mask: url(../images/icon/Calendar.svg) no-repeat center;
+    mask: url(../images/icon/Calendar.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-camera {
+    -webkit-mask: url(../images/icon/Camera.svg) no-repeat center;
+    mask: url(../images/icon/Camera.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cash {
+    -webkit-mask: url(../images/icon/Cash.svg) no-repeat center;
+    mask: url(../images/icon/Cash.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chart_pie {
+    -webkit-mask: url(../images/icon/Chart_Pie.svg) no-repeat center;
+    mask: url(../images/icon/Chart_Pie.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chat {
+    -webkit-mask: url(../images/icon/Chat.svg) no-repeat center;
+    mask: url(../images/icon/Chat.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-check_badge {
+    -webkit-mask: url(../images/icon/Check_Badge.svg) no-repeat center;
+    mask: url(../images/icon/Check_Badge.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chevron_left {
+    -webkit-mask: url(../images/icon/Chevron_Left.svg) no-repeat center;
+    mask: url(../images/icon/Chevron_Left.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-clock {
+    -webkit-mask: url(../images/icon/Clock.svg) no-repeat center;
+    mask: url(../images/icon/Clock.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-closed_lock {
+    -webkit-mask: url(../images/icon/Closed_Lock.svg) no-repeat center;
+    mask: url(../images/icon/Closed_Lock.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cloud {
+    -webkit-mask: url(../images/icon/Cloud.svg) no-repeat center;
+    mask: url(../images/icon/Cloud.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-collection {
+    -webkit-mask: url(../images/icon/Collection.svg) no-repeat center;
+    mask: url(../images/icon/Collection.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-color_swatch {
+    -webkit-mask: url(../images/icon/Color_Swatch.svg) no-repeat center;
+    mask: url(../images/icon/Color_Swatch.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-computer_desktop {
+    -webkit-mask: url(../images/icon/Computer_Desktop.svg) no-repeat center;
+    mask: url(../images/icon/Computer_Desktop.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-copy_clipboard {
+    -webkit-mask: url(../images/icon/Copy_Clipboard.svg) no-repeat center;
+    mask: url(../images/icon/Copy_Clipboard.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-currency_euro {
+    -webkit-mask: url(../images/icon/Currency_Euro.svg) no-repeat center;
+    mask: url(../images/icon/Currency_Euro.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cursor_click {
+    -webkit-mask: url(../images/icon/Cursor_Click.svg) no-repeat center;
+    mask: url(../images/icon/Cursor_Click.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-device_mobile {
+    -webkit-mask: url(../images/icon/Device_Mobile.svg) no-repeat center;
+    mask: url(../images/icon/Device_Mobile.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-document_duplicate {
+    -webkit-mask: url(../images/icon/Document_Duplicate.svg) no-repeat center;
+    mask: url(../images/icon/Document_Duplicate.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-document_remove {
+    -webkit-mask: url(../images/icon/Document_Remove.svg) no-repeat center;
+    mask: url(../images/icon/Document_Remove.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-document_text {
+    -webkit-mask: url(../images/icon/Document_Text.svg) no-repeat center;
+    mask: url(../images/icon/Document_Text.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-dollar_currency {
+    -webkit-mask: url(../images/icon/Dollar_Currency.svg) no-repeat center;
+    mask: url(../images/icon/Dollar_Currency.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-dots_vertical_dots_vertical_3_dots {
+    -webkit-mask: url(../images/icon/Dots_Vertical_Dots_Vertical_3 Dots.svg) no-repeat center;
+    mask: url(../images/icon/Dots_Vertical_Dots_Vertical_3 Dots.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-double_down_chevron {
+    -webkit-mask: url(../images/icon/Double_Down_Chevron.svg) no-repeat center;
+    mask: url(../images/icon/Double_Down_Chevron.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-down_circle_arrow {
+    -webkit-mask: url(../images/icon/Down_Circle_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Down_Circle_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-download_cloud {
+    -webkit-mask: url(../images/icon/Download_Cloud.svg) no-repeat center;
+    mask: url(../images/icon/Download_Cloud.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-download_document {
+    -webkit-mask: url(../images/icon/Download_Document.svg) no-repeat center;
+    mask: url(../images/icon/Download_Document.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-download_folder {
+    -webkit-mask: url(../images/icon/Download_Folder.svg) no-repeat center;
+    mask: url(../images/icon/Download_Folder.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-emoji_sad {
+    -webkit-mask: url(../images/icon/Emoji_Sad.svg) no-repeat center;
+    mask: url(../images/icon/Emoji_Sad.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-exclamation {
+    -webkit-mask: url(../images/icon/Exclamation.svg) no-repeat center;
+    mask: url(../images/icon/Exclamation.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-exclamation_circle {
+    -webkit-mask: url(../images/icon/Exclamation_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Exclamation_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-external_link {
+    -webkit-mask: url(../images/icon/External_Link.svg) no-repeat center;
+    mask: url(../images/icon/External_Link.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-eye {
+    -webkit-mask: url(../images/icon/Eye.svg) no-repeat center;
+    mask: url(../images/icon/Eye.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-film {
+    -webkit-mask: url(../images/icon/Film.svg) no-repeat center;
+    mask: url(../images/icon/Film.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-filter {
+    -webkit-mask: url(../images/icon/Filter.svg) no-repeat center;
+    mask: url(../images/icon/Filter.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-finger_print {
+    -webkit-mask: url(../images/icon/Finger_Print.svg) no-repeat center;
+    mask: url(../images/icon/Finger_Print.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-folder {
+    -webkit-mask: url(../images/icon/Folder.svg) no-repeat center;
+    mask: url(../images/icon/Folder.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-forward_fast {
+    -webkit-mask: url(../images/icon/Forward_Fast.svg) no-repeat center;
+    mask: url(../images/icon/Forward_Fast.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-gift {
+    -webkit-mask: url(../images/icon/Gift.svg) no-repeat center;
+    mask: url(../images/icon/Gift.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-globe {
+    -webkit-mask: url(../images/icon/Globe.svg) no-repeat center;
+    mask: url(../images/icon/Globe.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-hashtag {
+    -webkit-mask: url(../images/icon/Hashtag.svg) no-repeat center;
+    mask: url(../images/icon/Hashtag.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-heart {
+    -webkit-mask: url(../images/icon/Heart.svg) no-repeat center;
+    mask: url(../images/icon/Heart.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-identification {
+    -webkit-mask: url(../images/icon/Identification.svg) no-repeat center;
+    mask: url(../images/icon/Identification.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-left_arrow {
+    -webkit-mask: url(../images/icon/Left_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Left_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-light_bulb {
+    -webkit-mask: url(../images/icon/Light_Bulb.svg) no-repeat center;
+    mask: url(../images/icon/Light_Bulb.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-line_presentation_chart {
+    -webkit-mask: url(../images/icon/Line_Presentation_Chart.svg) no-repeat center;
+    mask: url(../images/icon/Line_Presentation_Chart.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-lock_open {
+    -webkit-mask: url(../images/icon/Lock_Open.svg) no-repeat center;
+    mask: url(../images/icon/Lock_Open.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-mail_open {
+    -webkit-mask: url(../images/icon/Mail_Open.svg) no-repeat center;
+    mask: url(../images/icon/Mail_Open.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-menu {
+    -webkit-mask: url(../images/icon/Menu.svg) no-repeat center;
+    mask: url(../images/icon/Menu.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-minus {
+    -webkit-mask: url(../images/icon/Minus.svg) no-repeat center;
+    mask: url(../images/icon/Minus.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-minus_circle {
+    -webkit-mask: url(../images/icon/Minus_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Minus_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-moon {
+    -webkit-mask: url(../images/icon/Moon.svg) no-repeat center;
+    mask: url(../images/icon/Moon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-office_building {
+    -webkit-mask: url(../images/icon/Office_Building.svg) no-repeat center;
+    mask: url(../images/icon/Office_Building.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-pause {
+    -webkit-mask: url(../images/icon/Pause.svg) no-repeat center;
+    mask: url(../images/icon/Pause.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-pencil {
+    -webkit-mask: url(../images/icon/Pencil.svg) no-repeat center;
+    mask: url(../images/icon/Pencil.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-phone {
+    -webkit-mask: url(../images/icon/Phone.svg) no-repeat center;
+    mask: url(../images/icon/Phone.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-photograph {
+    -webkit-mask: url(../images/icon/Photograph.svg) no-repeat center;
+    mask: url(../images/icon/Photograph.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-play {
+    -webkit-mask: url(../images/icon/Play.svg) no-repeat center;
+    mask: url(../images/icon/Play.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-printer {
+    -webkit-mask: url(../images/icon/Printer.svg) no-repeat center;
+    mask: url(../images/icon/Printer.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-refund_receipt {
+    -webkit-mask: url(../images/icon/Refund_Receipt.svg) no-repeat center;
+    mask: url(../images/icon/Refund_Receipt.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-report_document {
+    -webkit-mask: url(../images/icon/Report_Document.svg) no-repeat center;
+    mask: url(../images/icon/Report_Document.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-rewind {
+    -webkit-mask: url(../images/icon/Rewind.svg) no-repeat center;
+    mask: url(../images/icon/Rewind.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-share {
+    -webkit-mask: url(../images/icon/Share.svg) no-repeat center;
+    mask: url(../images/icon/Share.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-shield_exclamation {
+    -webkit-mask: url(../images/icon/Shield_Exclamation.svg) no-repeat center;
+    mask: url(../images/icon/Shield_Exclamation.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-speakerphone {
+    -webkit-mask: url(../images/icon/Speakerphone.svg) no-repeat center;
+    mask: url(../images/icon/Speakerphone.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-star {
+    -webkit-mask: url(../images/icon/Star.svg) no-repeat center;
+    mask: url(../images/icon/Star.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-sun {
+    -webkit-mask: url(../images/icon/Sun.svg) no-repeat center;
+    mask: url(../images/icon/Sun.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-switch_horizontal {
+    -webkit-mask: url(../images/icon/Switch_Horizontal.svg) no-repeat center;
+    mask: url(../images/icon/Switch_Horizontal.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-table {
+    -webkit-mask: url(../images/icon/Table.svg) no-repeat center;
+    mask: url(../images/icon/Table.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-template {
+    -webkit-mask: url(../images/icon/Template.svg) no-repeat center;
+    mask: url(../images/icon/Template.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-trash {
+    -webkit-mask: url(../images/icon/Trash.svg) no-repeat center;
+    mask: url(../images/icon/Trash.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-truck {
+    -webkit-mask: url(../images/icon/Truck.svg) no-repeat center;
+    mask: url(../images/icon/Truck.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-up_arrow {
+    -webkit-mask: url(../images/icon/Up_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Up_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-up_chevron_double {
+    -webkit-mask: url(../images/icon/Up_Chevron_Double.svg) no-repeat center;
+    mask: url(../images/icon/Up_Chevron_Double.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-up_volume {
+    -webkit-mask: url(../images/icon/Up_Volume.svg) no-repeat center;
+    mask: url(../images/icon/Up_Volume.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-upload {
+    -webkit-mask: url(../images/icon/Upload.svg) no-repeat center;
+    mask: url(../images/icon/Upload.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-user_circle {
+    -webkit-mask: url(../images/icon/User_Circle.svg) no-repeat center;
+    mask: url(../images/icon/User_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-users {
+    -webkit-mask: url(../images/icon/Users.svg) no-repeat center;
+    mask: url(../images/icon/Users.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-vertical_switch {
+    -webkit-mask: url(../images/icon/Vertical_Switch.svg) no-repeat center;
+    mask: url(../images/icon/Vertical_Switch.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-view_grid_add {
+    -webkit-mask: url(../images/icon/View_Grid_Add.svg) no-repeat center;
+    mask: url(../images/icon/View_Grid_Add.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-yen_currency {
+    -webkit-mask: url(../images/icon/Yen_Currency.svg) no-repeat center;
+    mask: url(../images/icon/Yen_Currency.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-zoom_out {
+    -webkit-mask: url(../images/icon/Zoom_Out.svg) no-repeat center;
+    mask: url(../images/icon/Zoom_Out.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-adjustments {
+    -webkit-mask: url(../images/icon/Adjustments.svg) no-repeat center;
+    mask: url(../images/icon/Adjustments.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-alt_3_menu {
+    -webkit-mask: url(../images/icon/Alt_3_Menu.svg) no-repeat center;
+    mask: url(../images/icon/Alt_3_Menu.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-alt_bookmark {
+    -webkit-mask: url(../images/icon/Alt_Bookmark.svg) no-repeat center;
+    mask: url(../images/icon/Alt_Bookmark.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-alt_chat {
+    -webkit-mask: url(../images/icon/Alt_Chat.svg) no-repeat center;
+    mask: url(../images/icon/Alt_Chat.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-alt_chat_2_chat_alt {
+    -webkit-mask: url(../images/icon/Alt_Chat_2_Chat_Alt.svg) no-repeat center;
+    mask: url(../images/icon/Alt_Chat_2_Chat_Alt.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-alt_menu {
+    -webkit-mask: url(../images/icon/Alt_Menu.svg) no-repeat center;
+    mask: url(../images/icon/Alt_Menu.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-alt_menu_alt_menu_2 {
+    -webkit-mask: url(../images/icon/Alt_Menu_Alt_Menu_2.svg) no-repeat center;
+    mask: url(../images/icon/Alt_Menu_Alt_Menu_2.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-archive {
+    -webkit-mask: url(../images/icon/Archive.svg) no-repeat center;
+    mask: url(../images/icon/Archive.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-arrow_narrow_down {
+    -webkit-mask: url(../images/icon/Arrow_Narrow_Down.svg) no-repeat center;
+    mask: url(../images/icon/Arrow_Narrow_Down.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-ascending_sort {
+    -webkit-mask: url(../images/icon/Ascending_Sort.svg) no-repeat center;
+    mask: url(../images/icon/Ascending_Sort.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-at_symbol {
+    -webkit-mask: url(../images/icon/At_Symbol.svg) no-repeat center;
+    mask: url(../images/icon/At_Symbol.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-bag_shopping {
+    -webkit-mask: url(../images/icon/Bag_Shopping.svg) no-repeat center;
+    mask: url(../images/icon/Bag_Shopping.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-ban {
+    -webkit-mask: url(../images/icon/Ban.svg) no-repeat center;
+    mask: url(../images/icon/Ban.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-bangladeshi_currency {
+    -webkit-mask: url(../images/icon/Bangladeshi_Currency.svg) no-repeat center;
+    mask: url(../images/icon/Bangladeshi_Currency.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-beaker {
+    -webkit-mask: url(../images/icon/Beaker.svg) no-repeat center;
+    mask: url(../images/icon/Beaker.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-bell {
+    -webkit-mask: url(../images/icon/Bell.svg) no-repeat center;
+    mask: url(../images/icon/Bell.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-boards_view {
+    -webkit-mask: url(../images/icon/Boards_View.svg) no-repeat center;
+    mask: url(../images/icon/Boards_View.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-bolt_lightning {
+    -webkit-mask: url(../images/icon/Bolt_Lightning.svg) no-repeat center;
+    mask: url(../images/icon/Bolt_Lightning.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-book_open {
+    -webkit-mask: url(../images/icon/Book_Open.svg) no-repeat center;
+    mask: url(../images/icon/Book_Open.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-briefcase {
+    -webkit-mask: url(../images/icon/Briefcase.svg) no-repeat center;
+    mask: url(../images/icon/Briefcase.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cake {
+    -webkit-mask: url(../images/icon/Cake.svg) no-repeat center;
+    mask: url(../images/icon/Cake.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cap_academic {
+    -webkit-mask: url(../images/icon/Cap_Academic.svg) no-repeat center;
+    mask: url(../images/icon/Cap_Academic.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-card_credit {
+    -webkit-mask: url(../images/icon/Card_Credit.svg) no-repeat center;
+    mask: url(../images/icon/Card_Credit.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cart_shopping {
+    -webkit-mask: url(../images/icon/Cart_Shopping.svg) no-repeat center;
+    mask: url(../images/icon/Cart_Shopping.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chart_presentation_bar {
+    -webkit-mask: url(../images/icon/Chart_Presentation_Bar.svg) no-repeat center;
+    mask: url(../images/icon/Chart_Presentation_Bar.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chart_square_bar {
+    -webkit-mask: url(../images/icon/Chart_Square_Bar.svg) no-repeat center;
+    mask: url(../images/icon/Chart_Square_Bar.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-check {
+    -webkit-mask: url(../images/icon/Check.svg) no-repeat center;
+    mask: url(../images/icon/Check.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-check_circle {
+    -webkit-mask: url(../images/icon/Check_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Check_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-check_clipboard {
+    -webkit-mask: url(../images/icon/Check_Clipboard.svg) no-repeat center;
+    mask: url(../images/icon/Check_Clipboard.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-check_shield {
+    -webkit-mask: url(../images/icon/Check_Shield.svg) no-repeat center;
+    mask: url(../images/icon/Check_Shield.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chevron_right {
+    -webkit-mask: url(../images/icon/Chevron_Right.svg) no-repeat center;
+    mask: url(../images/icon/Chevron_Right.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chevron_right_double {
+    -webkit-mask: url(../images/icon/Chevron_Right_Double.svg) no-repeat center;
+    mask: url(../images/icon/Chevron_Right_Double.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chevron_up {
+    -webkit-mask: url(../images/icon/Chevron_Up.svg) no-repeat center;
+    mask: url(../images/icon/Chevron_Up.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-chip {
+    -webkit-mask: url(../images/icon/Chip.svg) no-repeat center;
+    mask: url(../images/icon/Chip.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-circle_information {
+    -webkit-mask: url(../images/icon/Circle_Information.svg) no-repeat center;
+    mask: url(../images/icon/Circle_Information.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-circle_plus {
+    -webkit-mask: url(../images/icon/Circle_Plus.svg) no-repeat center;
+    mask: url(../images/icon/Circle_Plus.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-clip_paper {
+    -webkit-mask: url(../images/icon/Clip_Paper.svg) no-repeat center;
+    mask: url(../images/icon/Clip_Paper.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-clipboard {
+    -webkit-mask: url(../images/icon/Clipboard.svg) no-repeat center;
+    mask: url(../images/icon/Clipboard.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-clipboard_list {
+    -webkit-mask: url(../images/icon/Clipboard_List.svg) no-repeat center;
+    mask: url(../images/icon/Clipboard_List.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-code {
+    -webkit-mask: url(../images/icon/Code.svg) no-repeat center;
+    mask: url(../images/icon/Code.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cog {
+    -webkit-mask: url(../images/icon/Cog.svg) no-repeat center;
+    mask: url(../images/icon/Cog.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-cube {
+    -webkit-mask: url(../images/icon/Cube.svg) no-repeat center;
+    mask: url(../images/icon/Cube.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-currency_pound {
+    -webkit-mask: url(../images/icon/Currency_Pound.svg) no-repeat center;
+    mask: url(../images/icon/Currency_Pound.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-currency_rupee {
+    -webkit-mask: url(../images/icon/Currency_Rupee.svg) no-repeat center;
+    mask: url(../images/icon/Currency_Rupee.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-database {
+    -webkit-mask: url(../images/icon/Database.svg) no-repeat center;
+    mask: url(../images/icon/Database.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-device_tablet {
+    -webkit-mask: url(../images/icon/Device_Tablet.svg) no-repeat center;
+    mask: url(../images/icon/Device_Tablet.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-document {
+    -webkit-mask: url(../images/icon/Document.svg) no-repeat center;
+    mask: url(../images/icon/Document.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-document_add {
+    -webkit-mask: url(../images/icon/Document_Add.svg) no-repeat center;
+    mask: url(../images/icon/Document_Add.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-down_arrow {
+    -webkit-mask: url(../images/icon/Down_Arrow.svg) no-repeat center;
+    mask: url(../images/icon/Down_Arrow.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-down_chevron {
+    -webkit-mask: url(../images/icon/Down_Chevron.svg) no-repeat center;
+    mask: url(../images/icon/Down_Chevron.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-down_thumb {
+    -webkit-mask: url(../images/icon/Down_Thumb.svg) no-repeat center;
+    mask: url(../images/icon/Down_Thumb.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-down_trending {
+    -webkit-mask: url(../images/icon/Down_Trending.svg) no-repeat center;
+    mask: url(../images/icon/Down_Trending.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-download {
+    -webkit-mask: url(../images/icon/Download.svg) no-repeat center;
+    mask: url(../images/icon/Download.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-duplicate {
+    -webkit-mask: url(../images/icon/Duplicate.svg) no-repeat center;
+    mask: url(../images/icon/Duplicate.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-emoji_happy {
+    -webkit-mask: url(../images/icon/Emoji_Happy.svg) no-repeat center;
+    mask: url(../images/icon/Emoji_Happy.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-eye_off {
+    -webkit-mask: url(../images/icon/Eye_Off.svg) no-repeat center;
+    mask: url(../images/icon/Eye_Off.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-fire {
+    -webkit-mask: url(../images/icon/Fire.svg) no-repeat center;
+    mask: url(../images/icon/Fire.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-flag {
+    -webkit-mask: url(../images/icon/Flag.svg) no-repeat center;
+    mask: url(../images/icon/Flag.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-folder_add {
+    -webkit-mask: url(../images/icon/Folder_Add.svg) no-repeat center;
+    mask: url(../images/icon/Folder_Add.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-folder_open {
+    -webkit-mask: url(../images/icon/Folder_Open.svg) no-repeat center;
+    mask: url(../images/icon/Folder_Open.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-folder_remove {
+    -webkit-mask: url(../images/icon/Folder_Remove.svg) no-repeat center;
+    mask: url(../images/icon/Folder_Remove.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-globe_alt {
+    -webkit-mask: url(../images/icon/Globe_Alt.svg) no-repeat center;
+    mask: url(../images/icon/Globe_Alt.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-hand {
+    -webkit-mask: url(../images/icon/Hand.svg) no-repeat center;
+    mask: url(../images/icon/Hand.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-home {
+    -webkit-mask: url(../images/icon/Home.svg) no-repeat center;
+    mask: url(../images/icon/Home.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-horizontal_dots_3_dots_dots_horizontal {
+    -webkit-mask: url(../images/icon/Horizontal_Dots_3 Dots_Dots_Horizontal.svg) no-repeat center;
+    mask: url(../images/icon/Horizontal_Dots_3 Dots_Dots_Horizontal.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-horizontal_dots_circle {
+    -webkit-mask: url(../images/icon/Horizontal_Dots_Circle.svg) no-repeat center;
+    mask: url(../images/icon/Horizontal_Dots_Circle.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_down_trending {
+    -webkit-mask: url(../images/icon/Icon_Down_Trending.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Down_Trending.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_mobile {
+    -webkit-mask: url(../images/icon/Icon_Mobile.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Mobile.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_moon {
+    -webkit-mask: url(../images/icon/Icon_Moon.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Moon.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_notification {
+    -webkit-mask: url(../images/icon/Icon_Notification.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Notification.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_print {
+    -webkit-mask: url(../images/icon/Icon_Print.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Print.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_repeat {
+    -webkit-mask: url(../images/icon/Icon_Repeat.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Repeat.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_server {
+    -webkit-mask: url(../images/icon/Icon_Server.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Server.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_star {
+    -webkit-mask: url(../images/icon/Icon_Star.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Star.svg) no-repeat center;
+    background-color: white;
+}
+
+.bi-icon_tablet {
+    -webkit-mask: url(../images/icon/Icon_Tablet.svg) no-repeat center;
+    mask: url(../images/icon/Icon_Tablet.svg) no-repeat center;
+    background-color: white;
+}
